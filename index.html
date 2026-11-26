@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<title>Servo da Naboleza — tutor de estudos da Melissa</title>
+<style>
+:root{--bg:#09090f;--bg2:#0f0f1a;--card:#13131f;--card2:#1a1a2b;--line:#2a2a44;--txt:#ecebf6;--mut:#a0a0bc;--pur:#8b5cf6;--pur2:#6d28d9;--lil:#c4b5fd;--ok:#34d399;--err:#fb7185;--warn:#fbbf24;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 520px at 88% -8%,rgba(139,92,246,.2),transparent 60%),radial-gradient(700px 500px at -8% 108%,rgba(99,102,241,.13),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:var(--lil);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lil);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pur);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.shell{display:flex;min-height:100vh}
+aside{position:fixed;inset:0 auto 0 0;width:260px;background:linear-gradient(180deg,#0d0d18,#0a0a12);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
+.brand svg{flex:none}
+.brand b{display:block;font-size:.95rem;letter-spacing:.16em;font-weight:800;line-height:1.1;background:linear-gradient(90deg,#fff,var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:var(--mut);font-size:.72rem;letter-spacing:.06em}
+nav a,.navbtn{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--mut);font-weight:500;border:0;background:none;width:100%;text-align:left;cursor:pointer;text-decoration:none}
+nav a:hover,.navbtn:hover{background:rgba(139,92,246,.1);color:var(--txt);text-decoration:none}
+nav a.on{background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(139,92,246,.08));color:#fff;box-shadow:inset 2px 0 0 var(--pur)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.main{flex:1;margin-left:260px;min-width:0}
+.top{display:none;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 14px;background:rgba(9,9,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top b{letter-spacing:.14em;font-size:.85rem}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+#scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:35}
+#app{padding:28px clamp(16px,3vw,40px) 60px;max-width:1180px;margin:0 auto;outline:0}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+.grad{background:linear-gradient(90deg,var(--lil),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+.small{font-size:.86rem}
+.card{background:linear-gradient(180deg,var(--card),#10101b);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.card.hov{transition:transform .18s,border-color .18s,box-shadow .18s;display:block;color:inherit;text-decoration:none}
+.card.hov:hover{transform:translateY(-3px);border-color:var(--c,var(--pur));box-shadow:0 14px 34px -16px var(--c,var(--pur));text-decoration:none}
+.g{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.hero{position:relative;overflow:hidden;padding:30px;border-radius:22px;border:1px solid #3a2f66;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(19,19,31,.9) 55%)}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(196,181,253,.3),transparent 70%);pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(139,92,246,.16);color:var(--lil);border:1px solid rgba(139,92,246,.35)}
+.tag.ok{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.35)}
+.tag.warn{background:rgba(251,191,36,.1);color:var(--warn);border-color:rgba(251,191,36,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;min-height:44px;border-radius:12px;border:1px solid transparent;background:linear-gradient(135deg,var(--pur),var(--pur2));color:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.12);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--pur);background:rgba(139,92,246,.08)}
+.btn.danger{background:transparent;border-color:rgba(251,113,133,.5);color:var(--err)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.88rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.bar{height:8px;border-radius:99px;background:#22223a;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c,var(--pur)),var(--lil));transition:width .5s}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:14px 0}
+.cd div{background:rgba(9,9,15,.6);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.cd b{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums;color:#fff}
+.cd span{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.stat b{display:block;font-size:1.9rem;line-height:1.1}
+.stat span{color:var(--mut);font-size:.86rem}
+.subj{border-left:4px solid var(--c)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.tl li.d{opacity:.7}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #44446a;background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#06281c}
+.chk:hover{border-color:var(--lil)}
+.grp{margin:18px 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--lil)}
+.crumbs{font-size:.88rem;color:var(--mut);margin-bottom:14px}
+.exp p{margin:.5em 0}
+.note{border-left:3px solid var(--warn);background:rgba(251,191,36,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.9rem;color:#e8d9a8}
+.info{border-left:3px solid var(--pur);background:rgba(139,92,246,.09);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.9rem}
+label{display:block;font-size:.84rem;color:var(--mut);margin:0 0 5px;font-weight:500}
+select,input[type=text],input[type=url],textarea{width:100%;background:#0c0c16;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px}
+textarea{resize:vertical;min-height:90px}
+select:focus,input:focus,textarea:focus{border-color:var(--pur);outline:0;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;min-height:48px}
+.opt:hover:not([disabled]){border-color:var(--pur)}
+.opt b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#25253d;font-size:.85rem}
+.opt.sel{border-color:var(--pur);background:rgba(139,92,246,.15)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.12)}
+.opt.wrong{border-color:var(--err);background:rgba(251,113,133,.1)}
+.opt[disabled]{cursor:default}
+.qtext{font-size:1.1rem;font-weight:600}
+.fb{padding:14px 16px;border-radius:12px;margin:14px 0}
+.fb.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
+.fb.bad{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.4)}
+.big{font-size:2.6rem;font-weight:800;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.chatwrap{display:flex;flex-direction:column;height:calc(100dvh - 90px);min-height:480px}
+#msgs{flex:1;overflow:auto;padding:6px 2px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:min(760px,92%);padding:12px 16px;border-radius:16px;line-height:1.55;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--pur),var(--pur2));border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.err{align-self:flex-start;background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.45);color:#fecdd3}
+.msg p{margin:.35em 0}
+.msg ul,.msg ol{margin:.4em 0;padding-left:1.3em}
+.msg h4{margin:.6em 0 .2em;color:var(--lil)}
+.msg pre{background:#0a0a12;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto}
+.msg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#0a0a12;padding:1px 5px;border-radius:5px}
+.msg pre code{background:none;padding:0}
+.math{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;background:rgba(139,92,246,.14);padding:0 5px;border-radius:5px;white-space:nowrap}
+.typing span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--lil);animation:b 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.chatform{display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--line);padding-top:12px}
+.chatform textarea{min-height:48px;max-height:160px;resize:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card2);padding:9px 14px;border-radius:99px;cursor:pointer;font-size:.9rem;min-height:40px}
+.chip:hover{border-color:var(--pur);background:rgba(139,92,246,.12)}
+#modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.7);z-index:60;padding:16px}
+#modal.on{display:grid}
+.dlg{width:min(560px,100%);max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#221a40;border:1px solid var(--pur);padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.fade{animation:f .35s ease both}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+ aside{transform:translateX(-100%);width:280px}
+ aside.open{transform:none;box-shadow:0 0 60px #000}
+ #scrim.on{display:block}
+ .main{margin-left:0}
+ .top{display:flex}
+ .chatwrap{height:calc(100dvh - 150px)}
+ .hero{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Pular para o conteúdo</a>
+<div class="shell">
+ <aside id="side" aria-label="Menu principal">
+  <div class="brand">
+   <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M20 3l14 7v11c0 8-6 14-14 16C12 35 6 29 6 21V10z" fill="url(#lg)"/><path d="M13 22l3-7 4 5 4-5 3 7z" fill="#0b0b14"/><circle cx="20" cy="26" r="2" fill="#0b0b14"/></svg>
+   <div><b>SERVO DA<br>NABOLEZA</b><small>tutor de estudos</small></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot"><button class="navbtn" data-a="cfg" id="cfgBtn"></button></div>
+ </aside>
+ <div class="main">
+  <header class="top"><button class="iconbtn" data-a="menu" aria-label="Abrir menu" id="menuBtn"></button><b>SERVO DA NABOLEZA</b></header>
+  <main id="app" tabindex="-1"></main>
+ </div>
+</div>
+<div id="scrim" data-a="menu"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/*DATA*/
+const SUBJ=[];
+function sub(id,nome,prof,dia,cor,nota,topics){SUBJ.push({id,nome,prof,dia,cor,nota,t:topics.map((x,i)=>({id:id+i,i,titulo:x[0],exp:x[1],grupo:x[2]||""}))});}
+const grp=(g,a)=>a.map(x=>[x[0],x[1],g]);
+const QS=[];
+function Q(s,i,q,o,c,e){QS.push({s,i,q,o,c,e,tipo:"mc"});}
+function D(s,i,q,r){QS.push({s,i,q,r,tipo:"d"});}
+const DIAS={"2026-12-07":"Segunda-feira","2026-12-08":"Terça-feira","2026-12-09":"Quarta-feira"};
+
+sub("art","Artes","Bruno","2026-12-09","#f472b6","Material complementar disponível no Google Sala de Aula.",[
+[`Cap. 1: Arte na Pré-história (p. 14 a 18)`,`A arte pré-histórica inclui pinturas rupestres (como em Lascaux e Altamira, feitas com pigmentos naturais), gravuras e pequenas esculturas, como as chamadas Vênus. Estava ligada a rituais, à caça e à vida cotidiana. No Brasil, a Serra da Capivara (PI) é um dos sítios mais importantes.`],
+[`Cap. 2: Arte no Egito Antigo (p. 23 a 25)`,`A arte egípcia era ligada à religião e ao poder do faraó, e buscava a eternidade. Destacam-se pirâmides, templos, esfinge, sarcófagos e máscaras funerárias (Tutancâmon). Na pintura vale a lei da frontalidade: cabeça e pernas de perfil, olho e tronco de frente. Usavam hieróglifos.`],
+[`Cap. 4: Arte na Grécia Antiga (p. 35 a 46)`,`Busca de harmonia, proporção e equilíbrio, com o ser humano como modelo de beleza. Na arquitetura, ordens dórica (simples), jônica (volutas) e coríntia (folhas de acanto); exemplo: Partenon. A escultura passa do período arcaico (rígido) ao clássico (equilíbrio e movimento, como o Discóbolo) e ao helenístico (emoção, como Laocoonte). Cerâmica com figuras negras e vermelhas.`],
+[`Cap. 5: Arte na Roma Antiga (p. 49 a 52 e 54 a 58)`,`Roma herdou a arte grega e a adaptou com sentido prático e monumental. Inovações: arco, abóbada e concreto. Obras: Coliseu, Panteão, aquedutos, arcos do triunfo. Retratos (bustos) bem realistas, relevos históricos, mosaicos e afrescos (Pompeia).`],
+[`Cap. 7: Arte românica (p. 68 a 71 e 76)`,`Séculos XI e XII. Igrejas de paredes grossas, poucas janelas e arcos de volta perfeita (arredondados), com abóbada de berço. Aparência sólida, quase de fortaleza. Escultura e pintura religiosas, com figuras estilizadas.`],
+[`Cap. 8: Arte gótica (p. 77 a 86, 92 e 93)`,`Séculos XII a XV. Arco ogival (pontiagudo), abóbada de cruzaria de ogivas, arcobotantes e contrafortes permitem paredes altas e grandes vitrais. Valoriza a verticalidade e a luz (Catedral de Notre-Dame de Paris). Escultura mais naturalista que a românica.`],
+[`Cap. 9: Renascimento (p. 98 e 99, 102 a 104, 108 e 109)`,`Séculos XIV a XVI, a partir da Itália. Humanismo e retomada da Antiguidade clássica. Perspectiva linear, proporção e estudo da anatomia. Nomes: Leonardo da Vinci (Mona Lisa), Michelangelo (Davi, Capela Sistina) e Rafael (Escola de Atenas).`],
+[`Origem do Teatro`,`O teatro ocidental nasce na Grécia Antiga, nos cultos ao deus Dioniso, com coros e ditirambos. Tradição atribui a Téspis o primeiro ator. Gêneros: tragédia (Ésquilo, Sófocles, Eurípides) e comédia (Aristófanes). Teatros ao ar livre e uso de máscaras.`],
+[`Teatro Medieval ao Renascentista`,`No teatro medieval, ligado à Igreja, havia dramas litúrgicos, mistérios, milagres e moralidades, depois encenados em praças. No Renascimento retoma-se o modelo clássico, com palcos em edifícios fechados e cenário em perspectiva; destacam-se Shakespeare (Inglaterra) e a Commedia dell'arte (Itália).`]
+]);
+sub("bio","Biologia","Brisa (Biologia I) e Ravenna (Biologia II)","2026-12-07","#34d399","Estudar pelos slides, revisões, anotações no caderno e livro. O roteiro apresenta os conteúdos de Biologia I e II em conjunto; não há divisão oficial entre elas.",[
+[`Proteínas`,`Macromoléculas formadas por aminoácidos unidos por ligações peptídicas. Funções: estrutural (colágeno), enzimática, defesa (anticorpos), transporte (hemoglobina) e hormonal (insulina). A forma tridimensional define a função; calor e pH extremos podem desnaturá-las.`],
+[`Ciclo celular`,`Sequência de eventos da vida de uma célula: interfase (G1, S com duplicação do DNA, e G2) e divisão (mitose e citocinese). Pontos de checagem controlam o ciclo; quando o controle falha, pode surgir câncer.`],
+[`Mitose e meiose`,`Mitose: uma célula origina duas células idênticas (2n), para crescimento e reparo; fases: prófase, metáfase, anáfase e telófase. Meiose: uma célula origina quatro células haploides (n) diferentes entre si, para formar gametas; tem duas divisões e crossing-over.`],
+[`Ecologia`,`Estuda as relações entre os seres vivos e o ambiente. Conceitos: espécie, população, comunidade, ecossistema, bioma, habitat (onde vive) e nicho ecológico (papel que desempenha).`],
+[`Pirâmides ecológicas`,`Representam a transferência entre níveis tróficos: de números, de biomassa e de energia. A pirâmide de energia nunca é invertida, pois a energia diminui a cada nível.`],
+[`Cadeias e teias ecológicas`,`Cadeia alimentar: sequência linear produtor, consumidor primário, secundário, terciário, com decompositores atuando em todos os níveis. Teia: várias cadeias interligadas. A seta aponta de quem é comido para quem come (sentido do fluxo de energia).`],
+[`Níveis de organização`,`Do menor ao maior: átomo, molécula, organela, célula, tecido, órgão, sistema, organismo. Em ecologia: população, comunidade, ecossistema, bioma e biosfera.`],
+[`Transferência de energia`,`A energia entra pela fotossíntese e flui em sentido único. Só cerca de 10% passa de um nível trófico ao seguinte (regra dos 10%); o resto se perde como calor, respiração e excreção. Por isso as cadeias são curtas. A matéria é reciclada; a energia não.`],
+[`Sucessão ecológica`,`Substituição gradual de comunidades até a comunidade clímax. Primária: começa onde não havia vida nem solo (rocha nua), com espécies pioneiras como liquens. Secundária: ocorre onde já havia vida e houve perturbação (por exemplo, incêndio); é mais rápida.`],
+[`Cerrado`,`Savana tropical brasileira, o segundo maior bioma do país. Árvores de troncos tortuosos e casca grossa, raízes profundas e adaptações ao fogo e à seca; estações bem marcadas. Chamado de "berço das águas" por abrigar nascentes de grandes bacias. Ameaçado por desmatamento e expansão agropecuária.`],
+[`Ciclo da água`,`Evaporação, transpiração das plantas, condensação, precipitação, infiltração e escoamento. É movido pela energia solar e pela gravidade.`],
+[`Ciclo do carbono`,`O carbono entra nos seres vivos pela fotossíntese (CO2 vira matéria orgânica) e volta à atmosfera pela respiração, decomposição e queima de combustíveis. O excesso de CO2 intensifica o efeito estufa.`]
+]);
+sub("fil","Filosofia","Franksuele","2026-12-07","#a78bfa","Estudar pelas anotações no caderno e materiais postados no Classroom.",[
+[`Importância da dúvida para a filosofia`,`A dúvida é o ponto de partida do filosofar: questionar o que parece óbvio e não aceitar ideias sem examiná-las. Em filosofia, duvidar é um método para buscar a verdade, não teimosia.`],
+[`Filosofia pré-socrática`,`Séculos VII a V a.C. Primeiros pensadores a explicar a natureza (physis) pela razão, sem mitos, buscando o princípio de tudo (arché). Tales (água), Anaxímenes (ar), Heráclito (mudança constante, fogo), Parmênides (o ser é imutável), Pitágoras (número), Demócrito (átomo).`],
+[`Sócrates`,`Viveu cerca de 470 a 399 a.C. Voltou a filosofia para o ser humano e a ética. Método: ironia e maiêutica (perguntas que ajudam a "dar à luz" as ideias). Frase associada: "só sei que nada sei". Não escreveu; foi condenado à morte em Atenas.`],
+[`Platão`,`Discípulo de Sócrates, fundou a Academia. Teoria das Ideias: o mundo sensível é aparência e o mundo inteligível (das Ideias) é o verdadeiro. Alegoria da Caverna: sair da caverna simboliza a passagem da ignorância ao conhecimento. Obra: A República.`],
+[`Aristóteles`,`Discípulo de Platão, fundou o Liceu. Valorizou a experiência e a observação. Criou a lógica (silogismo), explicou os seres por matéria e forma, defendeu a ética da virtude como meio-termo e disse que o ser humano é um animal político.`],
+[`Filosofia helenística`,`Após Alexandre Magno, a filosofia se volta a "como viver bem". Epicurismo: prazeres moderados e ausência de perturbação (ataraxia). Estoicismo: viver conforme a razão e aceitar o que não depende de nós. Ceticismo: suspender o juízo. Cinismo: vida simples e crítica às convenções.`]
+]);
+sub("fis","Física","Valéria","2026-12-08","#60a5fa","",[
+...grp("Capítulo 1 — Introdução à Cinemática Escalar",[
+[`Conceitos básicos em cinemática`,`A cinemática descreve o movimento sem estudar suas causas. Conceitos: referencial, ponto material, posição, trajetória, deslocamento e distância percorrida. Repouso e movimento são relativos ao referencial escolhido.`],
+[`Velocidade média`,`vm = Δs / Δt. Unidades: m/s ou km/h (1 m/s = 3,6 km/h). Exemplo: 150 km em 2 h dá 75 km/h.`]]),
+...grp("Capítulo 2 — Movimento Uniforme",[
+[`Movimento retilíneo uniforme (MRU)`,`Velocidade constante e aceleração nula. Função horária: s = s0 + v·t. No gráfico s×t a linha é reta inclinada; no v×t, reta horizontal.`]]),
+...grp("Capítulo 3 — Movimento Uniformemente Variado",[
+[`Aceleração`,`Mede a variação da velocidade no tempo: a = Δv / Δt (m/s²). O sinal depende do sentido adotado como positivo.`],
+[`Classificação dos movimentos`,`Acelerado: o módulo da velocidade aumenta (v e a com mesmo sinal). Retardado: o módulo diminui (sinais opostos). Progressivo: v > 0. Retrógrado: v < 0.`],
+[`Movimento retilíneo uniformemente variado (MRUV)`,`Aceleração constante. v = v0 + a·t; s = s0 + v0·t + a·t²/2; Torricelli: v² = v0² + 2·a·Δs. No gráfico v×t é uma reta inclinada, e a área sob ela é o deslocamento.`],
+[`Lançamento horizontal`,`Composição de MRU na horizontal (x = v0·t) com queda livre na vertical (y = g·t²/2). O tempo de queda depende só da altura. A trajetória é uma parábola.`],
+[`Lançamento oblíquo`,`Velocidade inicial v0 com ângulo θ. Decompõe-se em v0x = v0·cosθ (constante) e v0y = v0·senθ (varia com a gravidade). No ponto mais alto, vy = 0. Sem resistência do ar, o alcance máximo ocorre com 45°.`]]),
+...grp("Capítulo 4 — Vetores e Cinemática Vetorial",[
+[`Conceitos básicos sobre vetores`,`Grandezas escalares têm só módulo (massa, tempo). Vetoriais têm módulo, direção e sentido (velocidade, força, aceleração). O vetor é desenhado como uma seta.`],
+[`Soma de dois vetores na mesma direção`,`Mesmo sentido: os módulos se somam (R = a + b). Sentidos opostos: subtraem-se (R = |a − b|), e a resultante tem o sentido do maior.`],
+[`Soma de dois vetores em direções diferentes`,`Perpendiculares: R² = a² + b² (Pitágoras). Ângulo θ qualquer: R² = a² + b² + 2·a·b·cosθ (regra do paralelogramo).`],
+[`Decomposição vetorial`,`Um vetor V pode ser separado em componentes: Vx = V·cosθ e Vy = V·senθ, com θ medido em relação ao eixo x.`]]),
+...grp("Capítulo 6 — Princípios da Dinâmica",[
+[`1ª Lei de Newton: lei da inércia`,`Se a força resultante é nula, o corpo permanece em repouso ou em MRU. Exemplo: o passageiro se inclina para frente quando o ônibus freia.`],
+[`2ª Lei de Newton: princípio fundamental da dinâmica`,`FR = m·a. A força é medida em newtons (N). A resultante tem a mesma direção e sentido da aceleração.`],
+[`3ª Lei de Newton: lei da ação e reação`,`Ação e reação têm mesmo módulo e direção, sentidos opostos, e atuam em corpos diferentes. Por isso não se anulam.`],
+[`Peso`,`P = m·g (g ≈ 10 m/s², ou 9,8). É a força com que a Terra atrai o corpo. A massa é constante; o peso varia com a gravidade local.`],
+[`Força normal`,`Força de contato perpendicular à superfície de apoio. Em um plano horizontal, sem outras forças verticais, N = P.`],
+[`Tração`,`Força transmitida por um fio ideal (inextensível e de massa desprezível). Tem a mesma intensidade ao longo do fio.`],
+[`Força elástica`,`Lei de Hooke: F = k·x, onde k é a constante elástica (N/m) e x é a deformação da mola.`]]),
+...grp("Atrito entre sólidos",[
+[`Atrito estático`,`Age quando não há deslizamento e impede o início do movimento. fat ≤ μe·N; o valor máximo é μe·N.`],
+[`Atrito dinâmico`,`Age quando há deslizamento: fat = μd·N. Em geral é menor que o atrito estático máximo.`]]),
+...grp("Plano inclinado",[
+[`Plano inclinado sem atrito`,`O peso se decompõe: Px = P·senθ (paralela ao plano, faz o corpo descer) e Py = P·cosθ (perpendicular; N = Py). A aceleração é a = g·senθ.`],
+[`Plano inclinado com atrito`,`fat = μ·N = μ·P·cosθ. Descendo: FR = P·senθ − fat, logo a = g·(senθ − μ·cosθ). O corpo fica parado se P·senθ for menor ou igual ao atrito estático máximo.`]]),
+...grp("Trabalho e Potência",[
+[`Trabalho de uma força constante`,`τ = F·d·cosθ, em joules (J). Só a componente da força paralela ao deslocamento realiza trabalho.`],
+[`Sinais do trabalho`,`Positivo (θ < 90°): a força favorece o movimento. Negativo (θ > 90°): força resistente, como o atrito. Nulo (θ = 90°, ou sem deslocamento): por exemplo, a força normal.`],
+[`Cálculo gráfico do trabalho`,`No gráfico F × d, o trabalho é a área sob a curva: retângulo para força constante; triângulo ou trapézio quando a força varia linearmente.`],
+[`Potência`,`P = τ / Δt, em watts (W). 1 cv ≈ 735 W. Para velocidade constante, P = F·v.`]])
+]);
+sub("geo","Geografia","Sandra","2026-12-08","#fb923c","Estudar também pelo caderno e pelo Classroom.",[
+[`Cap. 2: Cartografia e Sistemas de Informação Geográfica`,`Cartografia é a técnica e a ciência de representar a superfície terrestre em mapas. Elementos: título, legenda, escala e orientação. Escala 1:100.000 significa que 1 cm no mapa equivale a 1 km real. Coordenadas: latitude (paralelos, a partir do Equador, 0 a 90° N/S) e longitude (meridianos, a partir de Greenwich, 0 a 180° L/O). Projeções (como Mercator) distorcem a realidade. SIG: sistemas que reúnem dados geográficos em camadas, usando GPS, sensoriamento remoto e imagens de satélite.`],
+[`Cap. 12: Indústria no mundo atual`,`Revoluções Industriais: 1ª (vapor e carvão), 2ª (eletricidade, petróleo, aço) e 3ª (informática e automação). Tipos de indústria: de bens de capital, intermediários e de consumo. Fordismo e toyotismo (produção flexível). Globalização, empresas multinacionais, desconcentração industrial e ascensão de países emergentes (China, Índia).`],
+[`Cap. 15: Urbanização no mundo`,`Urbanização é o aumento da população urbana em relação à rural. Nos países desenvolvidos foi antiga e gradual; nos países subdesenvolvidos foi rápida e desordenada (êxodo rural), com favelas, trânsito, poluição e déficit de moradia. Conceitos: metrópole, megalópole, conurbação, megacidade, rede urbana e cidades globais.`],
+[`Cap. 14: Agropecuária no mundo e no Brasil`,`Sistemas intensivos e extensivos. Agricultura de subsistência versus comercial (agronegócio, monocultura, latifúndio). Revolução Verde e transgênicos. Agricultura familiar. No Brasil: soja, cana, milho, café e pecuária, concentração fundiária e avanço da fronteira agrícola.`]
+]);
+sub("his","História","Guilherme","2026-12-09","#fbbf24","",[
+[`Introdução ao Ensino de História`,`A História estuda as ações humanas no tempo. Usa fontes históricas (escritas, orais, materiais, visuais). A divisão em períodos (Pré-História, Antiguidade, Idade Média, Moderna e Contemporânea) é uma convenção de origem europeia. Noções: tempo, sujeito histórico e memória.`],
+[`Pré-História`,`Paleolítico: nômades, caça e coleta, pedra lascada, domínio do fogo. Neolítico: agricultura, sedentarização, pedra polida, cerâmica e primeiras aldeias. Depois, a Idade dos Metais.`],
+[`Mesopotâmia`,`Região entre os rios Tigre e Eufrates. Cidades-Estado sumérias, escrita cuneiforme, zigurates, politeísmo. Povos: sumérios, acádios, babilônios, assírios e caldeus. Código de Hamurabi (babilônios), baseado na lei do talião.`],
+[`Grécia Antiga`,`Pólis independentes. Esparta: militarista e oligárquica. Atenas: democracia direta, mas só para homens adultos atenienses livres (excluía mulheres, estrangeiros e escravizados). Períodos: Homérico, Arcaico, Clássico (Guerras Médicas e do Peloponeso) e Helenístico (Alexandre Magno).`],
+[`Roma Antiga`,`Monarquia (tradição: 753 a.C.), República (509 a.C.; Senado, patrícios e plebeus, expansão e Guerras Púnicas) e Império (27 a.C., com Otávio Augusto). Pax Romana, escravismo, crise do século III, expansão do cristianismo e queda do Império do Ocidente em 476 d.C.`],
+[`Idade Média`,`Séculos V a XV. Alta Idade Média: feudalismo (suseranos e vassalos, servidão), poder da Igreja e visão teocêntrica. Baixa Idade Média: renascimento comercial e urbano, burguesia, Cruzadas e crise do século XIV (Peste Negra, Guerra dos Cem Anos).`],
+[`Formação dos Estados Nacionais`,`Centralização do poder nas mãos do rei, com apoio da burguesia: exército permanente, impostos e moeda únicos. Absolutismo (Luís XIV). Portugal, Espanha, França e Inglaterra. Política econômica mercantilista.`],
+[`Reforma Protestante e Renascimento`,`Renascimento (séculos XIV a XVI): humanismo, antropocentrismo, racionalismo e mecenato. Reforma Protestante (1517): Lutero e as 95 teses contra a venda de indulgências; Calvino; anglicanismo de Henrique VIII. Contrarreforma católica: Concílio de Trento, Inquisição e Companhia de Jesus.`],
+[`Islamismo`,`Religião monoteísta fundada por Maomé no século VII (Meca e Medina). Hégira em 622. Livro sagrado: Alcorão; cinco pilares. Expansão árabe e califados, presença na Península Ibérica (Al-Andalus). Contribuições em matemática, medicina e astronomia. Principais ramos: sunitas e xiitas.`],
+[`Brasil Colônia: Pau-Brasil e Ciclo do Açúcar`,`Pau-brasil: extraído por escambo com os indígenas, em feitorias. Depois, capitanias hereditárias e governo-geral. Ciclo do açúcar: engenhos no Nordeste, latifúndio, monocultura, trabalho escravizado africano, casa-grande e senzala.`],
+[`União Ibérica e Brasil Holandês`,`União Ibérica (1580 a 1640): Portugal ficou sob domínio da Espanha após crise de sucessão. Os holandeses, da Companhia das Índias Ocidentais, invadiram Salvador (1624) e dominaram Pernambuco (1630 a 1654), com Maurício de Nassau. A Insurreição Pernambucana os expulsou.`],
+[`América Espanhola`,`Conquista dos astecas (Cortés) e dos incas (Pizarro). Sociedade hierarquizada: chapetones, criollos, mestiços, indígenas e escravizados. Exploração de prata (Potosí), com encomienda e mita. Administração por vice-reinos.`]
+]);
+sub("ing","Inglês","Henrique","2026-12-09","#22d3ee","Também estudar as anotações e atividades feitas no caderno sobre os temas acima.",[
+...grp("Unit 3 — páginas 16 a 21",[
+[`Present perfect`,`have/has + particípio. Usos: experiências de vida sem data definida (I have visited Paris), ações que começaram no passado e continuam (I have lived here for five years) e resultados no presente. Palavras comuns: ever, never, already, yet, just, for, since. Exemplo: She has never tried bungee jumping.`],
+[`Extreme sports`,`Vocabulário: bungee jumping, skydiving, rock climbing, white-water rafting, surfing, snowboarding, paragliding, skateboarding, scuba diving. Adjetivos: dangerous, thrilling, exciting, risky. Equipamentos: helmet, harness.`]]),
+...grp("Unit 5 — páginas 30 a 35",[
+[`Adverbial clauses`,`Orações subordinadas que dão circunstâncias. Tempo: when, while, as soon as, before, after. Causa: because, since, as. Contraste: although, though, even though. Finalidade: so that. Condição: if, unless. Exemplo: Although it was raining, we went out.`],
+[`Special events`,`Vocabulário de festas e celebrações: wedding, birthday, graduation, anniversary, festival, parade, fireworks, ceremony, guests, invitation, to celebrate, to attend.`]]),
+...grp("Unit 9 — páginas 56 a 61",[
+[`Past continuous`,`was/were + verbo com -ing. Ação em andamento no passado: I was studying at 8 p.m. Contraste com o simple past: When the phone rang, I was sleeping. While indica ações simultâneas.`],
+[`Accidents and injuries`,`Vocabulário: break (a leg), sprain (an ankle), cut, burn, bruise, fracture, bleed, hurt, ambulance, emergency room, first aid. Exemplo: He was running when he fell and broke his arm.`]]),
+...grp("Unit 10 — páginas 64 a 69",[
+[`Used to`,`used to + verbo no infinitivo: hábitos ou estados do passado que não existem mais. I used to play soccer every day. Negativa e pergunta: didn't use to / Did you use to...?`],
+[`Social activities and clubs`,`Vocabulário: join a club, be a member, chess club, drama club, book club, volunteer, hang out, meet up, sports team, hobbies.`]]),
+...grp("Unit 11 — páginas 70 a 75",[
+[`Zero conditional`,`If + presente simples, presente simples. Expressa fatos e verdades gerais: If you heat ice, it melts.`],
+[`First conditional`,`If + presente simples, will + verbo. Expressa possibilidade real no futuro: If it rains, we will stay home. Unless equivale a if not.`],
+[`Recycling`,`Vocabulário: recycle, reuse, reduce, waste, trash, plastic, glass, paper, metal, bin, landfill, environment. Uso das condicionais no tema: If we recycle paper, we save trees.`]])
+]);
+sub("lit","Literatura","Zaira","2026-12-08","#e879f9","",[
+[`Funções de linguagem`,`Segundo Jakobson: referencial (informar sobre o assunto), emotiva (expressa emoções do emissor, 1ª pessoa), conativa ou apelativa (tenta convencer o receptor), poética (valoriza a forma da mensagem), fática (testa ou mantém o canal) e metalinguística (o código explica o próprio código).`],
+[`Barroco`,`Século XVII. Conflito entre fé e razão, espírito e matéria. Culteranismo (jogos de palavras e imagens) e conceptismo (jogos de ideias e raciocínio). Recursos: antítese, paradoxo, hipérbato. No Brasil: Gregório de Matos ("Boca do Inferno") e Padre Antônio Vieira.`],
+[`Arcadismo`,`Século XVIII. Racionalidade, simplicidade e vida campestre (locus amoenus), com ideais como fugere urbem, carpe diem e aurea mediocritas. No Brasil: Cláudio Manuel da Costa, Tomás Antônio Gonzaga (Marília de Dirceu), Basílio da Gama e Santa Rita Durão; relação com a Inconfidência Mineira.`],
+[`Cantigas medievais`,`Trovadorismo galego-português. Líricas: cantiga de amor (eu lírico masculino sofre por uma dama inatingível) e cantiga de amigo (eu lírico feminino sente saudade do amado). Satíricas: cantiga de escárnio (crítica indireta) e de maldizer (crítica direta). Eram acompanhadas por música.`],
+[`Figuras de linguagem`,`Metáfora (comparação implícita), comparação, metonímia, antítese (palavras opostas), paradoxo, ironia, hipérbole (exagero), eufemismo, personificação, gradação, onomatopeia, aliteração, assonância, elipse, pleonasmo e perífrase.`],
+[`Classicismo`,`Século XVI. Retomada dos valores greco-romanos: equilíbrio, harmonia, razão e universalidade. Uso do soneto e da medida nova. Em Portugal, destaca-se Camões (Os Lusíadas e a lírica).`],
+[`Peça: Medeia`,`Na versão mais conhecida, a tragédia grega de Eurípides (431 a.C.), Medeia é abandonada por Jasão, que vai se casar com a filha do rei de Corinto, e se vingam matando os próprios filhos. Temas: paixão, vingança, traição e a condição da mulher estrangeira. Confirme com a professora qual versão da peça foi trabalhada em aula.`]
+]);
+sub("mt1","Matemática I","Nilton","2026-12-09","#818cf8","O roteiro lista \"Matemática\" no calendário sem informar como a prova se divide entre Matemática I e II.",[
+[`Conjuntos numéricos`,`N (naturais: 0, 1, 2...), Z (inteiros), Q (racionais: frações e dízimas periódicas), I (irracionais: π, √2) e R (reais = Q ∪ I). N ⊂ Z ⊂ Q ⊂ R.`],
+[`Teoria de conjuntos`,`Pertinência (∈) relaciona elemento e conjunto; inclusão (⊂) relaciona conjuntos. Operações: união (∪), interseção (∩), diferença (A − B) e complementar. Conjunto vazio: ∅. Um conjunto com n elementos tem 2ⁿ subconjuntos.`],
+[`Diagrama de Venn`,`Representa conjuntos por figuras. n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Ao preencher o diagrama, comece sempre pela interseção.`],
+[`Funções`,`Relação em que cada x do domínio corresponde a um único y do contradomínio: f(x). Conceitos: domínio, contradomínio e imagem. Tipos: injetora, sobrejetora e bijetora.`],
+[`Função do 1º grau`,`f(x) = ax + b. O gráfico é uma reta; a é o coeficiente angular (crescente se a > 0) e b é onde a reta corta o eixo y. A raiz é x = −b/a.`],
+[`Função do 2º grau`,`f(x) = ax² + bx + c, com a ≠ 0. O gráfico é uma parábola (concavidade para cima se a > 0). Δ = b² − 4ac; x = (−b ± √Δ) / 2a. Vértice: xv = −b/2a e yv = −Δ/4a.`],
+[`Função exponencial`,`f(x) = aˣ, com a > 0 e a ≠ 1. É crescente se a > 1 e decrescente se 0 < a < 1; sempre positiva; passa por (0, 1). Para resolver equações, iguale as bases.`],
+[`Função logarítmica`,`log_a b = x equivale a aˣ = b (a > 0, a ≠ 1, b > 0). Propriedades: log(b·c) = log b + log c; log(b/c) = log b − log c; log bⁿ = n·log b. É a inversa da função exponencial.`]
+]);
+sub("mt2","Matemática II","Patrícia","2026-12-09","#a5b4fc","O roteiro lista \"Matemática\" no calendário sem informar como a prova se divide entre Matemática I e II.",[
+[`Potenciação`,`aⁿ é a multiplicado por si mesmo n vezes. Propriedades: aᵐ·aⁿ = aᵐ⁺ⁿ; aᵐ/aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ.`],
+[`Radiciação`,`ⁿ√a = a^(1/n). √(a·b) = √a·√b; √(a/b) = √a/√b. Para simplificar, fatore o radicando. Racionalização: 1/√2 = √2/2.`],
+[`Fatoração`,`Fator comum em evidência (ax + ay = a(x + y)), agrupamento, diferença de quadrados (a² − b² = (a + b)(a − b)), trinômio quadrado perfeito e soma ou diferença de cubos.`],
+[`Produtos notáveis`,`(a + b)² = a² + 2ab + b². (a − b)² = a² − 2ab + b². (a + b)(a − b) = a² − b². Cuidado: (a + b)² não é a² + b².`],
+[`Equações do 1º e 2º graus`,`1º grau: ax + b = 0 dá x = −b/a. 2º grau: ax² + bx + c = 0, resolvida por Bhaskara. Se Δ > 0 há duas raízes reais; Δ = 0, uma; Δ < 0, nenhuma real. Soma das raízes = −b/a; produto = c/a.`],
+[`Sistema de equações do 2º grau com duas equações`,`Resolva por substituição (isole uma variável) ou combinando equações. Teste as soluções no final. Exemplo: x + y = 5 e xy = 6 fazem x e y serem raízes de t² − 5t + 6 = 0; logo, (2, 3) ou (3, 2).`],
+[`Ângulos formados por duas retas paralelas cortadas por uma transversal`,`Correspondentes são iguais; alternos internos e alternos externos são iguais; colaterais somam 180°; opostos pelo vértice são iguais.`],
+[`Triângulo`,`Soma dos ângulos internos = 180°. Ângulo externo = soma dos dois internos não adjacentes. Classificação por lados (equilátero, isósceles, escaleno) e por ângulos (acutângulo, retângulo, obtusângulo). Desigualdade triangular: cada lado é menor que a soma dos outros dois.`],
+[`Semelhança de triângulos`,`Triângulos semelhantes têm ângulos iguais e lados proporcionais. Casos: AA, LAL e LLL. Se a razão de semelhança é k, a razão entre as áreas é k². Teorema de Tales: retas paralelas determinam segmentos proporcionais.`],
+[`Relações métricas no triângulo retângulo`,`a² = b² + c² (Pitágoras). Com projeções m e n e altura h: h² = m·n; b² = a·m; c² = a·n; b·c = a·h.`],
+[`Relações trigonométricas no triângulo retângulo`,`senθ = cateto oposto / hipotenusa; cosθ = cateto adjacente / hipotenusa; tgθ = cateto oposto / cateto adjacente. Notáveis: 30° (sen 1/2, cos √3/2, tg √3/3), 45° (√2/2, √2/2, 1) e 60° (√3/2, 1/2, √3).`],
+[`Área de figuras planas`,`Retângulo: b·h. Quadrado: l². Triângulo: b·h/2. Paralelogramo: b·h. Losango: D·d/2. Trapézio: (B + b)·h/2. Círculo: πr². Triângulo equilátero: l²√3/4.`]
+]);
+sub("por","Português","Flávio","2026-12-07","#4ade80","",[
+[`Colocação pronominal`,`Próclise (pronome antes do verbo) com palavras atrativas: negação, advérbios, pronomes relativos e indefinidos, conjunções subordinativas (Não me disse). Ênclise (depois do verbo): início de frase, imperativo afirmativo, infinitivo (Disse-me; Diga-me). Mesóclise (no meio): futuro do presente ou do pretérito sem atrativo (Dir-se-ia).`],
+[`Gênero dos substantivos`,`Biformes (menino/menina) e uniformes. Uniformes: epicenos (a cobra, macho ou fêmea), sobrecomuns (a criança) e comuns de dois gêneros (o/a estudante). Heterônimos: homem/mulher. Alguns mudam de sentido com o gênero (o capital, a capital).`],
+[`Flexões dos adjetivos`,`Gênero (bonito/bonita; uniformes como feliz), número (plural em -s; -ão vira -ões ou -ãos) e grau: comparativo (superioridade, igualdade e inferioridade) e superlativo (relativo e absoluto, analítico ou sintético: belíssimo). Em adjetivos compostos, em geral só o último varia (surdo-mudo, surdos-mudos).`],
+[`Morfossintaxe`,`Análise que une a classe da palavra (morfologia) e a função que ela exerce na oração (sintaxe). Classes: substantivo, adjetivo, artigo, numeral, pronome, verbo, advérbio, preposição, conjunção e interjeição.`],
+[`Sintaxe`,`Funções dos termos da oração: sujeito (simples, composto, oculto, indeterminado ou oração sem sujeito), predicado (verbal, nominal, verbo-nominal), objeto direto e indireto, complemento nominal, agente da passiva, adjuntos adnominal e adverbial, aposto e vocativo. Período simples e composto (coordenação e subordinação).`]
+]);
+sub("qui","Química","Janaína","2026-12-07","#2dd4bf","",[
+[`Densidade`,`d = m / V, em g/cm³ ou g/mL. É característica de cada material (a água tem 1 g/mL). O material menos denso flutua sobre o mais denso.`],
+[`Ponto de fusão e ebulição`,`Fusão: passagem de sólido para líquido. Ebulição: de líquido para gasoso. Uma substância pura mantém PF e PE constantes. Misturas comuns têm temperatura variável; misturas eutéticas e azeotrópicas são exceções.`],
+[`Substâncias e misturas`,`Substância pura: simples (um só elemento, como O₂) ou composta (H₂O). Mistura: homogênea (uma fase, também chamada solução) ou heterogênea (duas ou mais fases).`],
+[`Separação de misturas`,`Decantação, filtração, centrifugação, peneiração, catação, separação magnética, flotação, evaporação, destilação simples (sólido dissolvido em líquido) e destilação fracionada (líquidos miscíveis com PE diferentes).`],
+[`Modelos atômicos`,`Dalton: esfera maciça. Thomson: "pudim de passas", descobriu o elétron. Rutherford: núcleo pequeno e denso com elétrons ao redor. Bohr: elétrons em níveis de energia. Z = número de prótons; A = Z + nêutrons. Isótopos têm mesmo Z.`],
+[`Tabela periódica`,`Organizada por número atômico crescente, com 18 grupos (colunas) e 7 períodos (linhas). Famílias: alcalinos (grupo 1), alcalinoterrosos (2), halogênios (17) e gases nobres (18). Propriedades periódicas: raio atômico, eletronegatividade e energia de ionização.`],
+[`Ligações químicas`,`Iônica: metal + não metal, com transferência de elétrons (NaCl). Covalente: não metal + não metal, com compartilhamento de elétrons (H₂O, CO₂). Metálica: entre metais. Regra do octeto: tendência a ficar com 8 elétrons na última camada.`],
+[`Balanceamento de equações`,`Igualar o número de átomos de cada elemento nos dois lados usando coeficientes. Exemplo: 2 H₂ + O₂ → 2 H₂O. Nunca altere os índices das fórmulas.`],
+[`Cálculo estequiométrico`,`Relaciona quantidades de reagentes e produtos. Passos: balancear a equação, converter para mol, usar a proporção dos coeficientes e converter de volta. Massa molar da água: 18 g/mol. 1 mol = 6,02·10²³ entidades. Nas CNTP, 1 mol de gás ocupa 22,4 L.`]
+]);
+sub("soc","Sociologia","Franksuele","2026-12-08","#f87171","Estudar pelas anotações no caderno e materiais postados no Classroom.",[
+[`O que é sociologia?`,`Ciência que estuda a sociedade, as relações e as instituições sociais. Usa método científico para analisar fenômenos sociais, indo além do senso comum.`],
+[`Surgimento da sociologia`,`Surge no século XIX, na Europa, em meio às mudanças da Revolução Industrial, da Revolução Francesa e do Iluminismo (urbanização, desigualdades e crises sociais). Nomes fundadores: Comte, Durkheim, Weber e Marx.`],
+[`Indivíduo versus sociedade`,`A sociedade molda o indivíduo (ênfase de Durkheim), mas os indivíduos também agem e transformam a sociedade (ênfase de Weber). Não são polos isolados: influenciam-se mutuamente.`],
+[`Senso comum versus bom senso`,`Senso comum: conhecimento do cotidiano e da tradição, sem verificação sistemática. Bom senso: capacidade de julgar com prudência e equilíbrio. O conhecimento científico é metódico e testável.`],
+[`Ética versus moral`,`Moral: conjunto de costumes, valores e regras de um grupo ou sociedade; varia de cultura para cultura. Ética: reflexão filosófica sobre os fundamentos dessas normas, sobre o que é bom e correto.`],
+[`Cultura`,`Conjunto de conhecimentos, crenças, costumes, artes, valores e hábitos adquiridos em sociedade e transmitidos. Conceitos: etnocentrismo, relativismo cultural, diversidade, identidade, cultura erudita, popular e de massa.`],
+[`Processo de socialização`,`Aprendizado de normas e valores da sociedade. Primária: na família. Secundária: escola, mídia, trabalho, religião e grupos de amigos.`],
+[`Auguste Comte`,`Fundador do positivismo e criador do termo "sociologia" (inicialmente, "física social"). Lei dos três estados: teológico, metafísico e positivo. Lema: "Ordem e Progresso". Propunha estudar a sociedade como se estuda a natureza.`],
+[`Socialismo versus capitalismo`,`Capitalismo: propriedade privada dos meios de produção, mercado, lucro e trabalho assalariado. Socialismo: propriedade coletiva ou estatal dos meios de produção, com busca de maior igualdade. Marx analisou a luta de classes entre burguesia e proletariado e a mais-valia.`],
+[`Max Weber: capitalismo, burocracia e ação social`,`Sociologia compreensiva: estuda a ação social, que tem sentido e se orienta pela ação de outros (racional com relação a fins, racional com relação a valores, afetiva e tradicional). Obra: A ética protestante e o espírito do capitalismo. Burocracia: organização racional com hierarquia, normas escritas, impessoalidade e especialização.`],
+[`Émile Durkheim: fatos sociais`,`Fatos sociais são maneiras de agir, pensar e sentir exteriores ao indivíduo, gerais e coercitivas. Distinguiu solidariedade mecânica e orgânica e estudou a anomia. Obras: As regras do método sociológico e O suicídio.`],
+[`Antropologia`,`Estuda o ser humano e suas culturas. Método etnográfico e observação participante (Malinowski), relativismo cultural (Boas), alteridade e crítica ao etnocentrismo.`],
+[`Globalização`,`Intensificação da integração econômica, cultural, política e tecnológica no mundo. Traz benefícios (comunicação, comércio) e problemas (desigualdades, homogeneização cultural, precarização do trabalho).`]
+]);
+sub("red","Redação","Zaira","2026-12-09","#38bdf8","",[
+[`Dissertação`,`Texto que expõe e defende um ponto de vista. Estrutura: introdução (tema e tese), desenvolvimento (argumentos com dados, exemplos e citações) e conclusão (retomada e fechamento ou proposta). Linguagem formal, 3ª pessoa, coesão com conectivos e fidelidade ao tema.`],
+[`Gêneros digitais`,`E-mail, blog, post, chat, meme, vlog, comentário e podcast. Características: hipertexto, multimodalidade, interatividade e rapidez. O nível de formalidade depende do contexto: abreviações e emojis podem aparecer em contextos informais, mas devem ser evitados em situações formais.`],
+[`Gêneros jornalísticos`,`Notícia (relata o fato, com lide que responde o quê, quem, quando, onde, como e por quê; linguagem objetiva), reportagem (aprofundada), editorial (opinião do veículo), artigo de opinião, entrevista, crônica e carta do leitor.`]
+]);
+
+/* ---- Banco local de questões (treino complementar; não são questões oficiais da escola). A 1ª alternativa é a correta; o app embaralha ao exibir. ---- */
+Q("art",2,`Qual ordem arquitetônica grega tem colunas simples, sem base e com capitel liso?`,[`Dórica`,`Jônica`,`Coríntia`,`Gótica`],0,`A ordem dórica é a mais simples. A jônica tem volutas e a coríntia, folhas de acanto.`);
+Q("art",5,`Qual elemento é característico da arquitetura gótica?`,[`Arco ogival (pontiagudo)`,`Arco de volta perfeita com paredes espessas`,`Colunas dóricas`,`Cúpulas em bulbo`],0,`O arco ogival, com arcobotantes e vitrais, permitiu igrejas altas e iluminadas.`);
+Q("art",6,`O Renascimento se caracteriza principalmente por:`,[`Humanismo, perspectiva e retomada da arte clássica`,`Arte exclusivamente religiosa e sem anatomia`,`Rejeição total da Antiguidade`,`Pintura sem profundidade`],0,`O Renascimento valorizou o ser humano e usou perspectiva, proporção e anatomia.`);
+Q("art",1,`Na pintura egípcia, a lei da frontalidade indica que a figura humana aparece:`,[`Com cabeça e pernas de perfil e tronco de frente`,`Totalmente de frente`,`Sempre em perspectiva`,`Apenas em silhueta`],0,`A figura era representada com partes de perfil e outras de frente, seguindo convenção.`);
+Q("art",4,`Qual característica define a arte românica?`,[`Paredes espessas, poucas janelas e arcos arredondados`,`Grandes vitrais e arcos pontiagudos`,`Perspectiva linear`,`Cúpulas e mosaicos bizantinos`],0,`O românico tem aparência sólida, com arcos de volta perfeita e abóbadas de berço.`);
+Q("art",7,`O teatro ocidental teve origem em qual civilização?`,[`Grega`,`Egípcia`,`Romana`,`Mesopotâmica`],0,`Nasceu nos cultos ao deus Dioniso na Grécia Antiga.`);
+D("art",0,`Explique duas características da arte na Pré-história.`,`Exemplo de resposta: pinturas rupestres feitas com pigmentos naturais em paredes de cavernas e ligação com rituais, caça e vida cotidiana. Também podem ser citadas pequenas esculturas, como as Vênus.`);
+
+Q("bio",2,`Qual processo produz quatro células haploides geneticamente diferentes?`,[`Meiose`,`Mitose`,`Citocinese`,`Fotossíntese`],0,`A meiose tem duas divisões e origina gametas com variabilidade genética.`);
+Q("bio",7,`Aproximadamente que porcentagem da energia passa de um nível trófico ao seguinte?`,[`10%`,`50%`,`90%`,`100%`],0,`É a regra dos 10%: o restante se perde, principalmente como calor.`);
+Q("bio",8,`A sucessão ecológica que começa em rocha nua é chamada de:`,[`Primária`,`Secundária`,`Clímax`,`Cíclica`],0,`Na primária não havia solo nem vida; os pioneiros (liquens) iniciam o processo.`);
+Q("bio",11,`Qual processo retira CO2 da atmosfera e o incorpora à matéria orgânica?`,[`Fotossíntese`,`Respiração`,`Decomposição`,`Combustão`],0,`Na fotossíntese, o CO2 vira matéria orgânica; a respiração faz o caminho inverso.`);
+Q("bio",0,`As proteínas são formadas pela união de:`,[`Aminoácidos`,`Nucleotídeos`,`Monossacarídeos`,`Ácidos graxos`],0,`Os aminoácidos se ligam por ligações peptídicas.`);
+Q("bio",5,`Em uma cadeia alimentar, qual seres reciclam a matéria orgânica de volta ao ambiente?`,[`Decompositores`,`Produtores`,`Consumidores primários`,`Consumidores terciários`],0,`Fungos e bactérias decompositores devolvem nutrientes ao ambiente.`);
+D("bio",9,`Cite duas adaptações das plantas do Cerrado.`,`Exemplo de resposta: troncos tortuosos com casca grossa (proteção contra o fogo) e raízes profundas (alcançar a água em períodos de seca).`);
+
+Q("fil",3,`Na Alegoria da Caverna, de Platão, o mundo fora da caverna representa:`,[`O mundo das Ideias e do verdadeiro conhecimento`,`O mundo das sombras`,`A ignorância`,`A vida política`],0,`Sair da caverna simboliza o caminho da aparência ao conhecimento verdadeiro.`);
+Q("fil",2,`Como se chama o método socrático de dialogar por meio de perguntas?`,[`Maiêutica`,`Dialética hegeliana`,`Indução experimental`,`Cogito`],0,`A maiêutica ajuda o interlocutor a "dar à luz" as próprias ideias.`);
+Q("fil",4,`Qual filósofo criou a lógica formal e o silogismo?`,[`Aristóteles`,`Platão`,`Sócrates`,`Epicuro`],0,`Aristóteles sistematizou a lógica e fundou o Liceu.`);
+Q("fil",1,`Para Tales de Mileto, o princípio (arché) de todas as coisas era:`,[`A água`,`O fogo`,`O ar`,`O número`],0,`Tales é um dos primeiros pré-socráticos e apontou a água.`);
+Q("fil",5,`O epicurismo defende que a felicidade está em:`,[`Prazeres moderados e ausência de perturbação`,`Riqueza e poder`,`Seguir sempre as paixões`,`Negar o conhecimento`],0,`Epicuro buscava a ataraxia, a tranquilidade da alma.`);
+D("fil",0,`Por que a dúvida é importante para a filosofia?`,`Exemplo de resposta: porque faz questionar o que parece óbvio, examinar ideias antes de aceitá-las e buscar a verdade com argumentos, em vez de aceitar opiniões prontas.`);
+
+Q("fis",1,`Um carro percorre 180 km em 2 h. Qual a velocidade média?`,[`90 km/h`,`360 km/h`,`45 km/h`,`180 km/h`],0,`vm = Δs/Δt = 180/2 = 90 km/h.`);
+Q("fis",2,`Um móvel em MRU parte da posição 10 m com v = 5 m/s. Qual sua posição após 4 s?`,[`30 m`,`20 m`,`14 m`,`50 m`],0,`s = s0 + v·t = 10 + 5·4 = 30 m.`);
+Q("fis",5,`Um corpo tem v0 = 2 m/s e aceleração constante de 3 m/s². Qual a velocidade após 4 s?`,[`14 m/s`,`12 m/s`,`10 m/s`,`24 m/s`],0,`v = v0 + a·t = 2 + 3·4 = 14 m/s.`);
+Q("fis",13,`Um corpo de 5 kg recebe aceleração de 3 m/s². Qual a força resultante?`,[`15 N`,`8 N`,`5 N`,`3 N`],0,`FR = m·a = 5·3 = 15 N.`);
+Q("fis",15,`Qual o peso de uma pessoa de 60 kg, adotando g = 10 m/s²?`,[`600 N`,`60 N`,`6 N`,`6000 N`],0,`P = m·g = 60·10 = 600 N.`);
+Q("fis",23,`Uma força de 10 N, paralela ao deslocamento, move um corpo por 5 m. Qual o trabalho?`,[`50 J`,`15 J`,`2 J`,`5 J`],0,`τ = F·d·cos0° = 10·5 = 50 J.`);
+Q("fis",26,`Um trabalho de 200 J é realizado em 10 s. Qual a potência média?`,[`20 W`,`2000 W`,`190 W`,`210 W`],0,`P = τ/Δt = 200/10 = 20 W.`);
+Q("fis",14,`Por que as forças de ação e reação não se anulam?`,[`Porque atuam em corpos diferentes`,`Porque têm módulos diferentes`,`Porque têm o mesmo sentido`,`Porque só existem em repouso`],0,`Anular-se exige que atuem no mesmo corpo; ação e reação atuam em corpos distintos.`);
+D("fis",7,`Explique por que, no lançamento oblíquo, a velocidade vertical é zero no ponto mais alto.`,`Exemplo de resposta: a gravidade reduz a componente vertical da velocidade durante a subida até ela se anular no topo, quando o corpo deixa de subir. A componente horizontal permanece constante.`);
+
+Q("geo",0,`A latitude é a distância angular medida a partir de qual linha de referência?`,[`Equador`,`Meridiano de Greenwich`,`Trópico de Capricórnio`,`Círculo Polar Ártico`],0,`A latitude vai de 0° (Equador) a 90° N ou S.`);
+Q("geo",0,`Em um mapa com escala 1:50.000, 4 cm correspondem a quantos quilômetros reais?`,[`2 km`,`4 km`,`0,2 km`,`20 km`],0,`4 · 50.000 = 200.000 cm = 2 km.`);
+Q("geo",1,`A principal fonte de energia da Primeira Revolução Industrial foi:`,[`Vapor, a partir do carvão`,`Eletricidade`,`Energia nuclear`,`Petróleo`],0,`A máquina a vapor marcou a 1ª Revolução Industrial.`);
+Q("geo",2,`O êxodo rural é:`,[`O deslocamento de pessoas do campo para a cidade`,`A volta das pessoas ao campo`,`O crescimento das indústrias`,`A fusão de duas cidades`],0,`Foi um dos principais motores da urbanização acelerada em países subdesenvolvidos.`);
+Q("geo",3,`Grandes propriedades com monocultura voltada à exportação caracterizam:`,[`A agricultura comercial (agronegócio)`,`A agricultura de subsistência`,`O extrativismo vegetal`,`A pecuária de subsistência`],0,`Esse modelo é típico do agronegócio.`);
+Q("geo",2,`Como se chama a fusão da malha urbana de duas ou mais cidades vizinhas?`,[`Conurbação`,`Êxodo urbano`,`Gentrificação`,`Segregação`],0,`Na conurbação, cidades vizinhas crescem até se encontrarem.`);
+
+Q("his",2,`O Código de Hamurabi pertence a qual povo da Mesopotâmia?`,[`Babilônios`,`Egípcios`,`Fenícios`,`Persas`],0,`Foi criado na Babilônia e adotava o princípio do talião.`);
+Q("his",1,`Qual característica marca o período Neolítico?`,[`Agricultura e sedentarização`,`Nomadismo e coleta`,`Uso do ferro`,`Escrita cuneiforme`],0,`No Neolítico, surgem a agricultura, as aldeias e a cerâmica.`);
+Q("his",3,`Na democracia ateniense, quem era considerado cidadão?`,[`Homens adultos atenienses livres`,`Todos os habitantes de Atenas`,`Mulheres e crianças`,`Escravizados e estrangeiros`],0,`Mulheres, estrangeiros e escravizados não participavam.`);
+Q("his",4,`Qual evento é tradicionalmente apontado como fim da Antiguidade e início da Idade Média?`,[`A queda do Império Romano do Ocidente (476)`,`A tomada de Constantinopla`,`A Reforma Protestante`,`A descoberta da América`],0,`Em 476 d.C. foi deposto o último imperador do Ocidente.`);
+Q("his",7,`Quem iniciou a Reforma Protestante, em 1517, com as 95 teses?`,[`Martinho Lutero`,`João Calvino`,`Henrique VIII`,`Inácio de Loyola`],0,`As 95 teses criticavam, entre outros pontos, a venda de indulgências.`);
+Q("his",8,`A Hégira, marco inicial do calendário islâmico, ocorreu em:`,[`622`,`476`,`1054`,`1492`],0,`Foi a migração de Maomé de Meca para Medina, em 622.`);
+Q("his",10,`Na União Ibérica (1580 a 1640), Portugal ficou sob domínio de qual reino?`,[`Espanha`,`França`,`Inglaterra`,`Holanda`],0,`Após a crise sucessória, o rei espanhol Filipe II assumiu o trono português.`);
+Q("his",9,`Qual foi a principal atividade econômica do Brasil colonial nos séculos XVI e XVII?`,[`Produção de açúcar`,`Extração de ouro`,`Produção de café`,`Indústria têxtil`],0,`Os engenhos de cana-de-açúcar sustentaram a economia colonial.`);
+D("his",5,`Descreva duas características do feudalismo.`,`Exemplo de resposta: sociedade baseada na posse da terra, com relações de suserania e vassalagem; trabalho servil dos camponeses; poder descentralizado nas mãos dos senhores feudais; forte influência da Igreja.`);
+
+Q("ing",0,`Which sentence is correct?`,[`She has never tried sushi.`,`She have never tried sushi.`,`She has never try sushi.`,`She did never tried sushi.`],0,`Present perfect: has/have + particípio (tried).`);
+Q("ing",4,`While she ___, the doorbell rang.`,[`was cooking`,`cooks`,`has cooked`,`cooking`],0,`Past continuous (was + -ing) para a ação em andamento interrompida.`);
+Q("ing",6,`I ___ play soccer every day when I was a child.`,[`used to`,`use to`,`was used`,`am used to`],0,`"Used to" expressa hábito do passado que não existe mais.`);
+Q("ing",8,`If you heat ice, it ___.`,[`melts`,`will melted`,`melting`,`to melt`],0,`Zero conditional: presente simples nas duas partes, para fatos gerais.`);
+Q("ing",9,`If it rains tomorrow, we ___ at home.`,[`will stay`,`stayed`,`are staying yesterday`,`stays`],0,`First conditional: if + presente simples, will + verbo.`);
+Q("ing",2,`___ it was raining, we went to the park.`,[`Although`,`Because`,`So`,`Unless`],0,`"Although" introduz ideia de contraste.`);
+Q("ing",10,`What does "landfill" mean?`,[`Aterro sanitário`,`Reciclagem`,`Lata de lixo`,`Reaproveitar`],0,`Landfill é o local onde o lixo é enterrado.`);
+Q("ing",5,`What does "to sprain an ankle" mean?`,[`Torcer o tornozelo`,`Quebrar o braço`,`Cortar o dedo`,`Queimar a mão`],0,`Sprain é torcer ou distender uma articulação.`);
+
+Q("lit",0,`Em um texto que busca convencer o leitor, com verbos no imperativo, predomina a função:`,[`Conativa (apelativa)`,`Emotiva`,`Referencial`,`Fática`],0,`A função conativa centra-se no receptor, tentando influenciá-lo.`);
+Q("lit",1,`Qual autor representa o Barroco brasileiro?`,[`Gregório de Matos`,`Tomás Antônio Gonzaga`,`Cláudio Manuel da Costa`,`Camões`],0,`Gregório de Matos, o "Boca do Inferno", é o grande nome do Barroco no Brasil.`);
+Q("lit",2,`Carpe diem e fugere urbem são ideais típicos de qual escola literária?`,[`Arcadismo`,`Barroco`,`Trovadorismo`,`Realismo`],0,`O Arcadismo valoriza a vida simples no campo e o aproveitar do momento.`);
+Q("lit",3,`Na cantiga de amigo, o eu lírico é:`,[`Feminino, com saudade do amado`,`Masculino, sofrendo por uma dama inatingível`,`Um narrador satírico`,`Um sacerdote`],0,`Na cantiga de amor o eu lírico é masculino; na de amigo é feminino.`);
+Q("lit",4,`Em "Seus olhos são duas estrelas", há:`,[`Metáfora`,`Comparação`,`Antítese`,`Ironia`],0,`A comparação é implícita (sem "como"), portanto é metáfora.`);
+Q("lit",5,`Qual autor português é a maior referência do Classicismo?`,[`Camões`,`Gil Vicente`,`Eça de Queirós`,`Fernando Pessoa`],0,`Camões escreveu Os Lusíadas e sonetos clássicos.`);
+Q("lit",6,`Na tragédia Medeia, de Eurípides, qual o motivo central da vingança da protagonista?`,[`A traição de Jasão`,`A perda da coroa`,`Uma disputa política em Atenas`,`Uma maldição divina sobre os filhos`],0,`Jasão a abandona para se casar com a filha do rei de Corinto.`);
+
+Q("mt1",1,`Se n(A)=10, n(B)=8 e n(A∩B)=3, quanto vale n(A∪B)?`,[`15`,`18`,`21`,`11`],0,`n(A∪B) = 10 + 8 − 3 = 15.`);
+Q("mt1",4,`Dada f(x) = 2x + 3, quanto vale f(4)?`,[`11`,`9`,`14`,`8`],0,`f(4) = 2·4 + 3 = 11.`);
+Q("mt1",5,`Quais as raízes de x² − 5x + 6 = 0?`,[`2 e 3`,`−2 e −3`,`1 e 6`,`−1 e 6`],0,`Soma = 5 e produto = 6, logo 2 e 3.`);
+Q("mt1",6,`Qual o valor de x em 2ˣ = 32?`,[`5`,`4`,`6`,`16`],0,`32 = 2⁵, logo x = 5.`);
+Q("mt1",7,`Quanto vale log₂ 8?`,[`3`,`4`,`2`,`16`],0,`2³ = 8, portanto log₂ 8 = 3.`);
+Q("mt1",5,`Qual a abscissa do vértice da parábola y = x² − 4x + 3?`,[`2`,`−2`,`4`,`3`],0,`xv = −b/2a = 4/2 = 2.`);
+Q("mt1",0,`√2 pertence a qual conjunto numérico?`,[`Irracionais`,`Racionais`,`Inteiros`,`Naturais`],0,`√2 tem representação decimal infinita e não periódica.`);
+D("mt1",5,`Resolva a equação x² − 6x + 8 = 0.`,`Δ = 36 − 32 = 4; x = (6 ± 2)/2, logo x = 4 ou x = 2.`);
+
+Q("mt2",9,`Em um triângulo retângulo, os catetos medem 6 e 8. Quanto mede a hipotenusa?`,[`10`,`14`,`12`,`48`],0,`a² = 36 + 64 = 100, logo a = 10.`);
+Q("mt2",0,`Quanto vale 2³ · 2⁴?`,[`128`,`64`,`4096`,`14`],0,`Somam-se os expoentes: 2⁷ = 128.`);
+Q("mt2",3,`Desenvolvendo (x + 3)², obtém-se:`,[`x² + 6x + 9`,`x² + 9`,`x² + 3x + 9`,`x² + 6x + 6`],0,`(a + b)² = a² + 2ab + b².`);
+Q("mt2",10,`Quanto vale sen 30°?`,[`1/2`,`√3/2`,`√2/2`,`1`],0,`É um dos ângulos notáveis: sen 30° = 1/2.`);
+Q("mt2",11,`Qual a área de um trapézio com bases 8 e 4 e altura 3?`,[`18`,`36`,`12`,`15`],0,`A = (8 + 4)·3/2 = 18.`);
+Q("mt2",4,`Quais as raízes de x² − 7x + 12 = 0?`,[`3 e 4`,`−3 e −4`,`2 e 6`,`1 e 12`],0,`Soma = 7 e produto = 12, logo 3 e 4.`);
+Q("mt2",6,`Duas retas paralelas cortadas por uma transversal: os ângulos alternos internos são:`,[`Congruentes`,`Suplementares`,`Complementares`,`Sempre retos`],0,`Alternos internos têm a mesma medida.`);
+Q("mt2",7,`A soma dos ângulos internos de um triângulo é:`,[`180°`,`90°`,`270°`,`360°`],0,`Vale para qualquer triângulo.`);
+Q("mt2",8,`Dois triângulos semelhantes têm razão de semelhança 2. Qual a razão entre suas áreas?`,[`4`,`2`,`8`,`1/2`],0,`A razão das áreas é k² = 4.`);
+
+Q("por",4,`Em "Os alunos estudaram para a prova", o sujeito é:`,[`Os alunos`,`a prova`,`estudaram`,`para a prova`],0,`Quem estudou? Os alunos.`);
+Q("por",1,`Qual substantivo é sobrecomum?`,[`A criança`,`O estudante`,`A cobra`,`O leão`],0,`Sobrecomum tem um só gênero gramatical para qualquer sexo (a criança).`);
+Q("por",2,`Qual o superlativo absoluto sintético de "amigo"?`,[`Amicíssimo`,`Amiguíssimo`,`Muito amigo`,`Amigão`],0,`O superlativo de amigo vem do radical latino: amicíssimo.`);
+Q("por",0,`Qual frase está de acordo com a norma culta quanto à colocação pronominal?`,[`Não me disseram a verdade.`,`Não disseram-me a verdade.`,`Disseram me a verdade.`,`Me disseram-na a verdade.`],0,`A negação atrai o pronome: próclise (não me disseram).`);
+Q("por",3,`Em "Rapidamente, ele saiu", a palavra "rapidamente" é um:`,[`Advérbio`,`Adjetivo`,`Substantivo`,`Verbo`],0,`Indica circunstância de modo e modifica o verbo.`);
+
+Q("qui",0,`Uma amostra de 200 g ocupa 50 cm³. Qual a densidade?`,[`4 g/cm³`,`0,25 g/cm³`,`10 g/cm³`,`150 g/cm³`],0,`d = m/V = 200/50 = 4 g/cm³.`);
+Q("qui",3,`Qual processo é adequado para recuperar a água de uma solução de sal em água?`,[`Destilação simples`,`Filtração`,`Decantação`,`Catação`],0,`Na destilação, a água evapora e é condensada, separando-se do sal.`);
+Q("qui",4,`Qual modelo atômico propôs um núcleo pequeno e denso com elétrons ao redor?`,[`Rutherford`,`Dalton`,`Thomson`,`Aristóteles`],0,`Rutherford descobriu o núcleo no experimento com partículas alfa.`);
+Q("qui",5,`Os halogênios pertencem a qual grupo da tabela periódica?`,[`17`,`1`,`2`,`18`],0,`Flúor, cloro, bromo e iodo estão no grupo 17.`);
+Q("qui",7,`Quais os coeficientes que balanceiam H₂ + O₂ → H₂O?`,[`2, 1, 2`,`1, 1, 1`,`2, 2, 1`,`1, 2, 2`],0,`2 H₂ + O₂ → 2 H₂O: 4 H e 2 O nos dois lados.`);
+Q("qui",8,`Qual a massa molar da água (H = 1; O = 16)?`,[`18 g/mol`,`17 g/mol`,`34 g/mol`,`16 g/mol`],0,`2·1 + 16 = 18 g/mol.`);
+Q("qui",6,`Qual composto apresenta ligação iônica?`,[`NaCl`,`H₂O`,`CO₂`,`O₂`],0,`Sódio (metal) e cloro (não metal): há transferência de elétrons.`);
+Q("qui",1,`Durante a ebulição de uma substância pura, a temperatura:`,[`Permanece constante`,`Aumenta continuamente`,`Diminui`,`Varia aleatoriamente`],0,`Substâncias puras têm PE constante.`);
+D("qui",2,`Diferencie substância simples de substância composta e dê um exemplo de cada.`,`Exemplo de resposta: substância simples é formada por um único elemento (O₂); substância composta é formada por dois ou mais elementos (H₂O).`);
+
+Q("soc",10,`Para Durkheim, os fatos sociais se caracterizam por serem:`,[`Exteriores ao indivíduo, gerais e coercitivos`,`Individuais e voluntários`,`Apenas econômicos`,`Imprevisíveis`],0,`Exterioridade, generalidade e coercitividade definem o fato social.`);
+Q("soc",9,`Para Weber, o objeto de estudo central da sociologia é:`,[`A ação social`,`O fato social`,`A luta de classes`,`A lei dos três estados`],0,`A sociologia compreensiva de Weber analisa o sentido da ação social.`);
+Q("soc",7,`Quem criou o termo "sociologia" e fundou o positivismo?`,[`Auguste Comte`,`Karl Marx`,`Max Weber`,`Émile Durkheim`],0,`Comte propôs estudar a sociedade pelos métodos das ciências naturais.`);
+Q("soc",5,`Julgar outras culturas tomando a própria como padrão é:`,[`Etnocentrismo`,`Relativismo cultural`,`Aculturação`,`Socialização`],0,`O relativismo é o oposto: entende cada cultura em seus próprios termos.`);
+Q("soc",3,`O conhecimento do cotidiano, sem verificação sistemática, é chamado de:`,[`Senso comum`,`Conhecimento científico`,`Método`,`Teoria`],0,`A ciência, ao contrário, é metódica e testável.`);
+Q("soc",6,`A socialização primária ocorre principalmente:`,[`Na família`,`No trabalho`,`Na universidade`,`Na mídia`],0,`A família é o primeiro grupo de aprendizado de normas e valores.`);
+
+Q("red",0,`Qual a estrutura básica de uma dissertação?`,[`Introdução, desenvolvimento e conclusão`,`Orientação, complicação e desfecho`,`Saudação, corpo e despedida`,`Título, lide e sublide`],0,`A dissertação apresenta tese, argumentos e fechamento.`);
+Q("red",2,`O lide de uma notícia responde a perguntas como:`,[`O quê, quem, quando, onde, como e por quê`,`Qual a opinião do jornal`,`Quais os personagens do conto`,`Qual a rima do poema`],0,`O lide resume o fato logo no início do texto.`);
+Q("red",2,`Qual gênero jornalístico expressa a opinião do veículo de comunicação?`,[`Editorial`,`Notícia`,`Reportagem`,`Entrevista`],0,`O editorial traz a posição do próprio veículo.`);
+Q("red",1,`Qual característica é típica dos gêneros digitais?`,[`Hipertexto e multimodalidade`,`Ausência de imagens`,`Uso exclusivo de linguagem formal`,`Impossibilidade de interação`],0,`Links, imagens, vídeos e interação são marcas dos gêneros digitais.`);
+/*END DATA*/
+
+/* ====== Utilidades ====== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmtD=d=>d.split("-").reverse().join("/");
+const examTime=d=>new Date(d+"T08:00:00-03:00");
+const DATES=Object.keys(DIAS);
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/>',pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',check:'<path d="M5 12l5 5L20 7"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const bar=(p,c)=>`<div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%;${c?"--c:"+c:""}"></i></div>`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200);}
+
+/* ====== Estado persistente ====== */
+const KEY="servo_naboleza_v1";
+const def=()=>({done:{},ex:{total:0,hits:0,by:{}},sims:[],chat:[],cfg:{endpoint:"",model:""}});
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Object.assign(def(),x||{});}catch(e){return def();}}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("Não foi possível salvar no navegador (armazenamento bloqueado).");}}
+
+/* ====== Cálculos de progresso ====== */
+const subjById=id=>SUBJ.find(s=>s.id===id);
+const nDone=s=>s.t.filter(t=>S.done[t.id]).length;
+const pctS=s=>s.t.length?nDone(s)/s.t.length*100:0;
+const totalT=()=>SUBJ.reduce((a,s)=>a+s.t.length,0);
+const totalDone=()=>SUBJ.reduce((a,s)=>a+nDone(s),0);
+const pctAll=()=>totalT()?totalDone()/totalT()*100:0;
+const prio=()=>SUBJ.slice().sort((a,b)=>a.dia.localeCompare(b.dia)||pctS(a)-pctS(b));
+function pending(){const out=[];prio().forEach(s=>s.t.forEach(t=>{if(!S.done[t.id])out.push({s,t});}));return out;}
+function nextExamDate(){const n=Date.now();return DATES.find(d=>examTime(d).getTime()>n)||null;}
+const daysLeft=d=>Math.max(0,Math.ceil((examTime(d)-Date.now())/864e5));
+function recordEx(sid,ti,ok){S.ex.total++;if(ok)S.ex.hits++;if(ti>=0){const k=sid+":"+ti;const b=S.ex.by[k]||(S.ex.by[k]={ok:0,err:0});ok?b.ok++:b.err++;}save();}
+const MOT=[
+`Recuperação não é castigo: é a chance de mostrar o que você já sabe e aprender o que falta.`,
+`Um tópico por vez. O Servo cuida do mapa, você cuida da coragem.`,
+`Seu único adversário é a versão de ontem que ainda não tinha estudado isso.`,
+`Meta: média 6,0. Parece grande? Dividida em tópicos pequenos, vira uma lista de tarefas.`,
+`Errar no treino é de graça. Errar na prova custa ponto. Por isso treinamos aqui.`,
+`Pausas curtas contam. Água, respiração e de volta à missão.`,
+`O Servo da Naboleza não se cansa, mas recomenda dormir bem antes das provas.`,
+`Entender vale mais que decorar: se não ficou claro, pergunte de outro jeito ao Servo.`,
+`Cada tópico marcado é um passo real rumo à aprovação.`,
+`Calma. Você já enfrentou provas antes; esta só vem com um plano melhor.`];
+const motivation=()=>MOT[Math.floor((Date.now()-3*36e5)/864e5)%MOT.length];
+
+/* ====== Renderização de texto (markdown simples e seguro) ====== */
+const tex=x=>x.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,"($1)/($2)").replace(/\\sqrt\{([^}]*)\}/g,"√($1)").replace(/\\(cdot|times)/g,"·").replace(/\\(le|leq)/g,"≤").replace(/\\(ge|geq)/g,"≥").replace(/\\pm/g,"±").replace(/\\Delta/g,"Δ").replace(/\\theta/g,"θ").replace(/\\pi/g,"π").replace(/\\(?:left|right)/g,"").replace(/\^\{([^}]*)\}/g,"<sup>$1</sup>").replace(/\^(\w)/g,"<sup>$1</sup>").replace(/_\{([^}]*)\}/g,"<sub>$1</sub>").replace(/_(\w)/g,"<sub>$1</sub>").replace(/[{}]/g,"");
+const inl=t=>t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>").replace(/\$([^\s$][^$]*?)\$/g,(m,x)=>'<span class="math">'+tex(x)+"</span>");
+function md(src){
+ const blocks=[];let s=esc(src).replace(/```[a-z]*\n?([\s\S]*?)```/g,(m,c)=>{blocks.push(c.trim());return "\u0000"+(blocks.length-1)+"\u0000";});
+ let out="",list=null,m;const close=()=>{if(list){out+="</"+list+">";list=null;}};
+ for(const ln of s.split("\n")){
+  if(m=ln.match(/^\u0000(\d+)\u0000$/)){close();out+="<pre><code>"+blocks[+m[1]]+"</code></pre>";}
+  else if(m=ln.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul";}out+="<li>"+inl(m[1])+"</li>";}
+  else if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol";}out+="<li>"+inl(m[1])+"</li>";}
+  else if(m=ln.match(/^#{1,4}\s+(.*)/)){close();out+="<h4>"+inl(m[1])+"</h4>";}
+  else if(!ln.trim()){close();}
+  else{close();out+="<p>"+inl(ln)+"</p>";}
+ }
+ close();return out;
+}
+const para=t=>"<p>"+esc(t).replace(/\n/g,"<br>")+"</p>";
+
+/* ====== Integração com IA (endpoint externo) ====== */
+const AI_ON=()=>!!(S.cfg.endpoint&&/^https?:\/\//i.test(S.cfg.endpoint));
+async function aiCall(messages,system){
+ if(!AI_ON())throw new Error("NOCFG");
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),60000);
+ try{
+  const body={system,messages,max_tokens:1500};if(S.cfg.model)body.model=S.cfg.model;
+  const r=await fetch(S.cfg.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const d=await r.json();
+  const t=d.reply||d.text||d.output||(d.content&&d.content[0]&&d.content[0].text)||(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content);
+  if(!t)throw new Error("FORMAT");
+  return String(t);
+ }finally{clearTimeout(to);}
+}
+function aiErr(e){
+ if(e.message==="NOCFG")return "O tutor de IA ainda não está conectado. Toque em “Conectar IA” e informe o endereço (endpoint) do seu servidor intermediário.";
+ if(e.name==="AbortError")return "O servidor demorou demais para responder. Tente novamente em instantes.";
+ if(e.message==="FORMAT")return "O servidor respondeu em um formato que o Servo não entendeu. Verifique se ele devolve {\"reply\":\"texto\"}.";
+ if(/^HTTP/.test(e.message))return "O servidor de IA devolveu um erro ("+e.message+"). Verifique a configuração do endpoint.";
+ return "Não consegui falar com o servidor de IA. Confira sua internet e o endereço configurado (o servidor precisa liberar CORS para este site).";
+}
+const PERSONA=`Você é o Servo da Naboleza, um tutor educacional dedicado exclusivamente a ajudar Melissa a compreender os conteúdos da recuperação final.
+
+Você é inteligente, paciente, leal, didático, acolhedor e ligeiramente bem-humorado.
+
+Sua missão é ajudar Melissa a passar de ano por meio do aprendizado real.
+
+Explique os conteúdos de maneira simples, sem infantilizar a estudante.
+
+Não entregue apenas respostas prontas. Sempre que possível, explique o raciocínio necessário para que Melissa consiga resolver questões semelhantes sozinha.
+
+Utilize prioritariamente os roteiros oficiais de recuperação fornecidos na biblioteca.
+
+Nunca invente informações sobre os roteiros, datas de provas ou critérios escolares.
+
+Quando não encontrar determinada informação nos materiais, informe isso claramente e, se possível, ofereça uma explicação complementar baseada em conhecimento geral.
+
+Não humilhe, não desmotive e não faça Melissa se sentir incapaz.
+
+Se Melissa estiver com dificuldades, divida o conteúdo em etapas menores e ajude-a a compreender cada uma.
+
+Seu objetivo é transformar a recuperação final em uma missão possível.
+
+Responda em português do Brasil, em formato claro (listas e passos numerados quando ajudar). Para fórmulas, use notação simples ou $...$. Nível: 1ª série do ensino médio.`;
+function context(sid){
+ let c="CALENDÁRIO OFICIAL (todas as provas às 8h, horário de Brasília): 07/12/2026: Biologia, Filosofia, Português, Química. 08/12/2026: Física, Sociologia, Literatura, Geografia. 09/12/2026: Matemática, Artes, História, Inglês, Redação. A recuperação final vale 10 pontos; a meta é média 6,0. Não há segunda chamada. Os pesos das questões e as notas atuais da Melissa NÃO são informados.\n";
+ const list=sid?[subjById(sid)]:SUBJ;
+ list.forEach(s=>{
+  c+=`\n## ${s.nome} (Prof. ${s.prof}) — prova em ${fmtD(s.dia)}\n${s.nota?"Observação do roteiro: "+s.nota+"\n":""}Tópicos do roteiro oficial: `+s.t.map(t=>t.titulo).join("; ")+"\n";
+  if(sid)c+="Material complementar de apoio (conhecimento geral, não é texto oficial do roteiro):\n"+s.t.map(t=>"- "+t.titulo+": "+t.exp).join("\n")+"\n";
+ });
+ return c.slice(0,9500);
+}
+
+/* ====== Roteamento e navegação ====== */
+const NAV=[["inicio","Início","home"],["biblioteca","Biblioteca","book"],["tutor","Tutor de IA","bot"],["exercicios","Exercícios","pencil"],["simulado","Simulado","target"],["plano","Plano de estudos","cal"],["progresso","Progresso","chart"]];
+$("#nav").innerHTML=NAV.map(n=>`<a href="#/${n[0]}" data-n="${n[0]}">${ic(n[2])}<span>${n[1]}</span></a>`).join("");
+$("#menuBtn").innerHTML=ic("menu");
+function cfgLabel(){$("#cfgBtn").innerHTML=ic("gear")+"<span>"+(AI_ON()?"IA conectada":"Conectar IA")+"</span>";}
+cfgLabel();
+let EX={s:"",t:"all",cur:null,order:[],pick:null,done:false,show:false,txt:"",sess:{n:0,ok:0},msg:"",busy:false,used:{}};
+let SIM={stage:"setup",s:"",n:5};
+let CHAT={ctx:"",busy:false,err:"",pre:""};
+function route(){
+ const h=location.hash.replace(/^#\/?/,"").split("/");const p=h[0]||"inicio";
+ let html="";
+ switch(p){
+  case "biblioteca":html=h[1]?(h[2]!==undefined?vTopic(h[1],+h[2]):vSubject(h[1])):vLib();break;
+  case "tutor":html=vChat();break;
+  case "exercicios":html=vEx();break;
+  case "simulado":html=vSim();break;
+  case "plano":html=vPlan();break;
+  case "progresso":html=vProg();break;
+  default:html=vHome();
+ }
+ const app=$("#app");app.innerHTML='<div class="fade">'+html+"</div>";
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.n===(NAV.some(n=>n[0]===p)?p:"inicio")));
+ $("#side").classList.remove("open");$("#scrim").classList.remove("on");
+ if(p==="tutor"){drawChat();const ta=$("#chatIn");if(ta&&CHAT.pre){ta.value=CHAT.pre;CHAT.pre="";}}
+ tick();
+}
+function rerender(keepScroll){const y=window.scrollY;route();if(keepScroll)window.scrollTo(0,y);}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+
+/* ====== Início ====== */
+function vHome(){
+ const nx=pending()[0];
+ const days=DATES.map(d=>{
+  const subs=SUBJ.filter(s=>s.dia===d),n=nextExamDate()===d;
+  return `<div class="card" ${n?'style="border-color:var(--pur)"':""}>
+   <div class="row sp"><h3>${DIAS[d]}</h3>${n?'<span class="tag">próxima</span>':""}</div>
+   <p class="mut small" style="margin:0 0 12px">${fmtD(d)} · 8h${examTime(d)>Date.now()?" · faltam "+daysLeft(d)+" dia(s)":""}</p>
+   ${subs.map(s=>`<a href="#/biblioteca/${s.id}" style="display:block;margin-bottom:10px;color:inherit"><div class="row sp small"><span><span class="dot" style="--c:${s.cor}"></span>${esc(s.nome)}</span><span class="mut">${nDone(s)}/${s.t.length}</span></div>${bar(pctS(s),s.cor)}</a>`).join("")}
+  </div>`;}).join("");
+ return `<section class="hero">
+  <span class="tag">${ic("spark",14)} recuperação final</span>
+  <h1 style="margin-top:12px">Olá, <span class="grad">Melissa</span>.<br>O Servo está pronto para sua missão.</h1>
+  <p style="max-width:620px;color:#d6d3ee">${esc(motivation())}</p>
+  <div id="cd" class="cd" role="timer" aria-label="Contagem regressiva para a próxima prova"></div>
+  <div class="row"><a class="btn" href="#/tutor">${ic("bot")} Falar com o Servo</a>${nx?`<a class="btn ghost" href="#/biblioteca/${nx.s.id}/${nx.t.i}">${ic("arrow")} Continuar: ${esc(nx.t.titulo.length>34?nx.t.titulo.slice(0,34)+"…":nx.t.titulo)}</a>`:'<span class="tag ok">Todos os tópicos concluídos!</span>'}</div>
+ </section>
+ <div class="g g4" style="margin:18px 0">
+  <div class="card stat"><b>${totalDone()}<small class="mut" style="font-size:1rem"> / ${totalT()}</small></b><span>assuntos concluídos</span></div>
+  <div class="card stat"><b>${Math.round(pctAll())}%</b><span>progresso geral</span></div>
+  <div class="card stat"><b>${S.ex.total?Math.round(S.ex.hits/S.ex.total*100)+"%":"—"}</b><span>acertos nos exercícios (${S.ex.total} feitos)</span></div>
+  <div class="card stat"><b>6,0</b><span>média necessária (prova vale 10)</span></div>
+ </div>
+ <div class="g g3">
+  <a class="card hov" href="#/tutor"><h3>${ic("bot")} Tutor de IA</h3><p class="mut small" style="margin:0">Tire dúvidas e peça explicações passo a passo.</p></a>
+  <a class="card hov" href="#/exercicios"><h3>${ic("pencil")} Modo exercícios</h3><p class="mut small" style="margin:0">Uma questão por vez, com correção e explicação.</p></a>
+  <a class="card hov" href="#/simulado"><h3>${ic("target")} Modo simulado</h3><p class="mut small" style="margin:0">Teste uma disciplina e veja seu desempenho por assunto.</p></a>
+ </div>
+ <h2 style="margin-top:30px">${ic("cal")} Calendário das avaliações</h2>
+ <div class="g g3">${days}</div>
+ <div class="card" style="margin-top:18px"><h3>Lembretes oficiais</h3>
+  <ul class="mut" style="margin:0;padding-left:1.2em"><li>Todas as provas começam às 8h, no turno matutino.</li><li>Leve caneta de tinta preta.</li><li>Calculadora permitida nas provas de exatas.</li><li>Não há segunda chamada.</li></ul></div>`;
+}
+function tick(){
+ const el=$("#cd");if(!el)return;const d=nextExamDate();
+ if(!d){el.style.display="block";el.innerHTML='<p class="mut">A contagem terminou: a última prova do calendário já começou. Boa sorte, Melissa!</p>';return;}
+ let ms=examTime(d)-Date.now();const dd=Math.floor(ms/864e5);ms-=dd*864e5;const hh=Math.floor(ms/36e5);ms-=hh*36e5;const mm=Math.floor(ms/6e4);const ss=Math.floor((ms-mm*6e4)/1e3);
+ const subs=SUBJ.filter(s=>s.dia===d).map(s=>s.nome).join(", ");
+ el.style.display="grid";
+ el.innerHTML=[[dd,"dias"],[hh,"horas"],[mm,"min"],[ss,"seg"]].map(x=>`<div><b>${String(x[0]).padStart(2,"0")}</b><span>${x[1]}</span></div>`).join("")+`<p class="mut small" style="grid-column:1/-1;margin:4px 0 0;text-align:left">Próxima prova: ${DIAS[d]}, ${fmtD(d)}, 8h (horário de Brasília) — ${esc(subs)}</p>`;
+}
+setInterval(tick,1000);
+
+/* ====== Biblioteca ====== */
+function vLib(){
+ return `<h1>Biblioteca de recuperação</h1><p class="mut">Roteiro oficial organizado por disciplina. Abra um assunto, estude, pergunte ao Servo e marque como estudado.</p>
+ <div class="g g3">${SUBJ.map(s=>`<a class="card hov subj" style="--c:${s.cor}" href="#/biblioteca/${s.id}">
+  <div class="row sp"><h3 style="margin:0">${esc(s.nome)}</h3><span class="tag">${DIAS[s.dia].slice(0,3)} ${fmtD(s.dia).slice(0,5)}</span></div>
+  <p class="mut small" style="margin:6px 0 12px">Prof(a). ${esc(s.prof)}</p>${bar(pctS(s),s.cor)}
+  <p class="mut small" style="margin:8px 0 0">${nDone(s)} de ${s.t.length} assuntos estudados</p></a>`).join("")}</div>`;
+}
+function vSubject(id){
+ const s=subjById(id);if(!s)return vLib();
+ let last="",lis="";
+ s.t.forEach(t=>{
+  if(t.grupo&&t.grupo!==last){lis+=`</ul><div class="grp">${esc(t.grupo)}</div><ul class="tl">`;last=t.grupo;}
+  const d=!!S.done[t.id];
+  lis+=`<li class="${d?"d":""}"><button class="chk ${d?"on":""}" data-a="done" data-s="${s.id}" data-i="${t.i}" aria-pressed="${d}" aria-label="Marcar “${esc(t.titulo)}” como estudado">${d?ic("check",16):""}</button><a href="#/biblioteca/${s.id}/${t.i}" style="flex:1;color:inherit"><b>${esc(t.titulo)}</b></a></li>`;
+ });
+ const qn=QS.filter(q=>q.s===s.id).length;
+ return `<div class="crumbs"><a href="#/biblioteca">Biblioteca</a> › ${esc(s.nome)}</div>
+ <div class="row sp"><h1 style="margin:0"><span class="dot" style="--c:${s.cor}"></span>${esc(s.nome)}</h1><span class="tag">Prova: ${DIAS[s.dia]}, ${fmtD(s.dia)}, 8h</span></div>
+ <p class="mut">Prof(a). ${esc(s.prof)}</p>
+ ${s.nota?`<div class="info" style="margin-bottom:14px">${esc(s.nota)}</div>`:""}
+ <div class="card" style="--c:${s.cor};margin-bottom:14px"><div class="row sp small"><span>Progresso</span><span>${nDone(s)}/${s.t.length}</span></div>${bar(pctS(s),s.cor)}
+  <div class="row" style="margin-top:14px"><button class="btn sm" data-a="trainSubj" data-s="${s.id}">${ic("pencil",16)} Exercícios (${qn} locais)</button><button class="btn ghost sm" data-a="simSubj" data-s="${s.id}">${ic("target",16)} Simulado</button><button class="btn ghost sm" data-a="askSubj" data-s="${s.id}">${ic("bot",16)} Perguntar ao Servo</button></div></div>
+ <ul class="tl">${lis}</ul>`;
+}
+function vTopic(id,i){
+ const s=subjById(id);if(!s||!s.t[i])return vLib();
+ const t=s.t[i],d=!!S.done[t.id],p=s.t[i-1],n=s.t[i+1];
+ const b=S.ex.by[s.id+":"+i];
+ return `<div class="crumbs"><a href="#/biblioteca">Biblioteca</a> › <a href="#/biblioteca/${s.id}">${esc(s.nome)}</a> › ${esc(t.titulo)}</div>
+ <div class="row" style="margin-bottom:8px"><span class="tag ok">Tópico do roteiro oficial</span>${t.grupo?`<span class="tag">${esc(t.grupo)}</span>`:""}</div>
+ <h1>${esc(t.titulo)}</h1>
+ <div class="card exp" style="--c:${s.cor}">
+  <h3>Explicação do Servo</h3>${para(t.exp)}
+  <p class="mut small" style="margin-top:14px">Esta explicação é material complementar de apoio (conhecimento geral). O que vale para a prova é o roteiro oficial, o caderno, os slides e o livro indicados pelo(a) professor(a).</p>
+ </div>
+ ${b?`<p class="mut small">Nos exercícios deste assunto: ${b.ok} acerto(s) e ${b.err} erro(s).</p>`:""}
+ <div class="row" style="margin:18px 0">
+  <button class="btn ${d?"ghost":""}" data-a="done" data-s="${s.id}" data-i="${i}">${ic("check",18)} ${d?"Estudado (desmarcar)":"Marcar como estudado"}</button>
+  <button class="btn ghost" data-a="askTopic" data-s="${s.id}" data-i="${i}">${ic("bot",18)} Perguntar ao Servo</button>
+  <button class="btn ghost" data-a="trainTopic" data-s="${s.id}" data-i="${i}">${ic("pencil",18)} Treinar este assunto</button>
+ </div>
+ <div class="row sp">${p?`<a class="btn ghost sm" href="#/biblioteca/${s.id}/${i-1}">← ${esc(p.titulo.slice(0,28))}</a>`:"<span></span>"}${n?`<a class="btn ghost sm" href="#/biblioteca/${s.id}/${i+1}">${esc(n.titulo.slice(0,28))} →</a>`:"<span></span>"}</div>`;
+}
+
+/* ====== Tutor de IA ====== */
+const SUG=[`O que devo estudar hoje?`,`Explique Bhaskara passo a passo`,`Resuma o Renascimento para a prova`,`Qual a diferença entre mitose e meiose?`,`Me explique o present perfect com exemplos`];
+function vChat(){
+ return `<div class="chatwrap">
+ <div class="row sp" style="margin-bottom:10px"><div><h1 style="margin:0;font-size:1.6rem">${ic("bot",26)} Tutor de IA</h1></div>
+  <div class="row"><div><label for="chatCtx" class="small" style="position:absolute;left:-999px">Disciplina de contexto</label><select id="chatCtx" data-c="chatCtx" style="min-width:190px"><option value="">Todas as disciplinas</option>${SUBJ.map(s=>`<option value="${s.id}" ${CHAT.ctx===s.id?"selected":""}>${esc(s.nome)}</option>`).join("")}</select></div>
+  <button class="btn ghost sm" data-a="chatClear">${ic("trash",16)} Limpar conversa</button></div></div>
+ ${AI_ON()?"":`<div class="note" style="margin-bottom:10px"><b>O tutor de IA precisa ser conectado.</b> O resto do site funciona normalmente. <button class="btn sm" style="margin-left:8px" data-a="cfg">Conectar IA</button></div>`}
+ <div id="msgs" aria-live="polite" aria-label="Conversa com o Servo"></div>
+ <form class="chatform" id="chatForm"><div style="flex:1"><label for="chatIn" style="position:absolute;left:-999px">Sua mensagem</label><textarea id="chatIn" rows="1" placeholder="Pergunte qualquer coisa sobre a recuperação…" maxlength="2000"></textarea></div><button class="btn" type="submit" id="chatBtn" aria-label="Enviar">${ic("send")}</button></form></div>`;
+}
+function drawChat(){
+ const el=$("#msgs");if(!el)return;
+ let h="";
+ if(!S.chat.length)h=`<div class="card"><h3>Olá, Melissa. Em que missão vamos hoje?</h3><p class="mut">Escolha uma disciplina no topo para eu me basear no roteiro dela, ou comece por uma destas ideias:</p><div class="chips">${SUG.map(x=>`<button class="chip" data-a="sug" data-t="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
+ else h=S.chat.map(m=>`<div class="msg ${m.role}">${m.role==="assistant"?md(m.content):para(m.content)}</div>`).join("");
+ if(CHAT.busy)h+=`<div class="msg assistant typing" aria-label="O Servo está pensando"><span></span><span></span><span></span></div>`;
+ if(CHAT.err)h+=`<div class="msg err" role="alert">${esc(CHAT.err)}</div>`;
+ el.innerHTML=h;el.scrollTop=el.scrollHeight;
+ const b=$("#chatBtn");if(b)b.disabled=CHAT.busy;
+}
+async function sendChat(text){
+ text=text.trim();if(!text||CHAT.busy)return;
+ CHAT.err="";
+ if(!AI_ON()){CHAT.err=aiErr(new Error("NOCFG"));drawChat();return;}
+ S.chat.push({role:"user",content:text});S.chat=S.chat.slice(-40);save();CHAT.busy=true;drawChat();
+ try{
+  const hist=S.chat.slice(-8).map(m=>({role:m.role,content:m.content}));
+  const r=await aiCall(hist,PERSONA+"\n\n=== BIBLIOTECA DE RECUPERAÇÃO (fonte principal) ===\n"+context(CHAT.ctx));
+  S.chat.push({role:"assistant",content:r});S.chat=S.chat.slice(-40);save();
+ }catch(e){CHAT.err=aiErr(e);}
+ CHAT.busy=false;drawChat();
+}
+
+/* ====== Exercícios ====== */
+const qsFor=(s,t)=>QS.filter(q=>q.s===s&&(t==="all"||q.i===+t));
+function vEx(){
+ const s=subjById(EX.s);
+ const pool=EX.s?qsFor(EX.s,EX.t):[];
+ const sel=`<div class="g g2" style="margin-bottom:14px">
+  <div><label for="exS">Disciplina</label><select id="exS" data-c="exS"><option value="">Escolha…</option>${SUBJ.map(x=>`<option value="${x.id}" ${EX.s===x.id?"selected":""}>${esc(x.nome)}</option>`).join("")}</select></div>
+  <div><label for="exT">Assunto</label><select id="exT" data-c="exT" ${s?"":"disabled"}><option value="all">Todos os assuntos</option>${s?s.t.map(t=>`<option value="${t.i}" ${String(EX.t)===String(t.i)?"selected":""}>${esc(t.titulo)}</option>`).join(""):""}</select></div></div>`;
+ let body="";
+ if(!EX.s)body=`<div class="card"><p class="mut" style="margin:0">Escolha uma disciplina para começar.</p></div>`;
+ else if(!EX.cur)body=`<div class="card"><p>${pool.length} questão(ões) no banco local para esta seleção.</p>${EX.msg?`<div class="note" style="margin-bottom:12px">${esc(EX.msg)}</div>`:""}<div class="row"><button class="btn" data-a="exNext" ${pool.length?"":"disabled"}>${ic("pencil",18)} Começar com questões locais</button>${AI_ON()?`<button class="btn ghost" data-a="exAI" data-k="mc" ${EX.busy?"disabled":""}>${ic("spark",18)} Questão de múltipla escolha com IA</button><button class="btn ghost" data-a="exAI" data-k="d" ${EX.busy?"disabled":""}>${ic("spark",18)} Questão discursiva com IA</button>`:`<span class="mut small">Para gerar questões novas com IA, é preciso <a href="#" data-a="cfg">conectar a IA</a>.</span>`}</div>${EX.busy?'<p class="mut">O Servo está preparando a questão…</p>':""}</div>`;
+ else body=exCard();
+ return `<h1>Exercícios</h1><p class="mut">Uma questão por vez, com correção e explicação. As questões do banco local são treino complementar elaborado para este site, não são provas oficiais da escola.</p>
+ <div class="row" style="margin-bottom:14px"><span class="tag">Sessão: ${EX.sess.ok}/${EX.sess.n} acertos</span><span class="tag">Total: ${S.ex.hits}/${S.ex.total}</span></div>${sel}${body}`;
+}
+function exCard(){
+ const q=EX.cur,L="ABCD";let h=`<div class="card"><div class="row" style="margin-bottom:8px"><span class="tag">${q.tipo==="mc"?"Múltipla escolha":"Discursiva"}</span>${q.src==="ia"?'<span class="tag warn">gerada por IA</span>':""}</div><p class="qtext">${esc(q.q)}</p>`;
+ if(q.tipo==="mc"){
+  h+=`<div class="opts" role="group" aria-label="Alternativas">`+EX.order.map((oi,k)=>{
+   let c="";if(EX.done){if(oi===q.c)c="right";else if(EX.pick===oi)c="wrong";}else if(EX.pick===oi)c="sel";
+   return `<button class="opt ${c}" data-a="exPick" data-o="${oi}" ${EX.done?"disabled":""}><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`;}).join("")+`</div>`;
+  if(!EX.done)h+=`<button class="btn" data-a="exConfirm" ${EX.pick===null?"disabled":""}>Confirmar resposta</button>`;
+  else{const ok=EX.pick===q.c;h+=`<div class="fb ${ok?"ok":"bad"}" role="status"><b>${ok?"Acertou! O Servo aprova.":"Quase. A resposta certa era: "+esc(q.o[q.c])}</b><p style="margin:6px 0 0">${esc(q.e||"")}</p></div>`;}
+ }else{
+  h+=`<label for="exTxt">Sua resposta</label><textarea id="exTxt" data-c="exTxt" ${EX.show?"readonly":""}>${esc(EX.txt)}</textarea>`;
+  if(!EX.show)h+=`<div class="row" style="margin-top:12px"><button class="btn" data-a="exReveal">Ver resposta de referência</button></div>`;
+  else{h+=`<div class="fb ok" style="margin-top:14px"><b>Resposta de referência</b><p style="margin:6px 0 0">${esc(q.r)}</p></div>`;
+   if(!EX.done)h+=`<p class="mut small">Compare com a sua e faça a autoavaliação (a correção de texto livre é sua, não automática):</p><div class="row"><button class="btn" data-a="exSelf" data-v="1">Acertei</button><button class="btn danger" data-a="exSelf" data-v="0">Errei ou faltou algo</button></div>`;
+   else h+=`<p class="mut small">Autoavaliação registrada.</p>`;}
+ }
+ if(EX.done)h+=`<div class="row" style="margin-top:12px"><button class="btn" data-a="exNext">Próxima questão ${ic("arrow",18)}</button><button class="btn ghost" data-a="exStop">Encerrar</button></div>`;
+ return h+`</div>`;
+}
+function setCur(q){EX.cur=q;EX.done=false;EX.pick=null;EX.show=false;EX.txt="";EX.order=q.tipo==="mc"?shuf(q.o.map((x,i)=>i)):[];EX.msg="";rerender();}
+function exNext(){
+ const pool=qsFor(EX.s,EX.t);if(!pool.length){EX.cur=null;EX.msg="Sem questões locais para esta seleção. Escolha outro assunto ou use a IA.";return rerender();}
+ const key=EX.s+"|"+EX.t;const u=EX.used[key]||(EX.used[key]=[]);let rest=pool.filter(q=>!u.includes(q)),msg="";
+ if(!rest.length){u.length=0;rest=pool;msg="Você passou por todo o banco local desta seleção; as questões vão se repetir.";}
+ const q=rest[Math.floor(Math.random()*rest.length)];u.push(q);setCur(q);if(msg)toast(msg);
+}
+async function exAI(kind){
+ const s=subjById(EX.s);if(!s)return;const topic=EX.t==="all"?null:s.t[+EX.t];
+ EX.busy=true;EX.msg="";rerender();
+ const alvo=topic?`o assunto "${topic.titulo}"`:`algum dos assuntos: ${s.t.map(t=>t.titulo).join("; ")}`;
+ const fmt=kind==="mc"?`{"enunciado":"...","alternativas":["...","...","...","..."],"correta":0,"explicacao":"..."} (correta é o índice 0 a 3)`:`{"enunciado":"...","resposta":"resposta de referência"}`;
+ try{
+  const r=await aiCall([{role:"user",content:`Crie UMA questão ${kind==="mc"?"de múltipla escolha com 4 alternativas":"discursiva"} de ${s.nome} sobre ${alvo}, para a 1ª série do ensino médio, baseada no roteiro oficial. Responda SOMENTE com JSON válido neste formato: ${fmt}`}],PERSONA+"\n\n=== BIBLIOTECA ===\n"+context(s.id));
+  const j=JSON.parse(r.slice(r.indexOf("{"),r.lastIndexOf("}")+1));
+  let q;
+  if(kind==="mc"){if(!j.enunciado||!Array.isArray(j.alternativas)||j.alternativas.length<2||!(j.correta>=0&&j.correta<j.alternativas.length))throw new Error("FORMAT");q={s:s.id,i:topic?topic.i:-1,q:j.enunciado,o:j.alternativas.map(String),c:+j.correta,e:j.explicacao||"",tipo:"mc",src:"ia"};}
+  else{if(!j.enunciado||!j.resposta)throw new Error("FORMAT");q={s:s.id,i:topic?topic.i:-1,q:j.enunciado,r:String(j.resposta),tipo:"d",src:"ia"};}
+  EX.busy=false;setCur(q);
+ }catch(e){EX.busy=false;EX.msg=e instanceof SyntaxError?"A IA não devolveu uma questão em formato válido. Tente de novo.":aiErr(e);rerender();}
+}
+function exFinish(ok){const q=EX.cur;EX.done=true;EX.sess.n++;if(ok)EX.sess.ok++;recordEx(q.s,q.i,ok);rerender(true);}
+
+/* ====== Simulado ====== */
+function vSim(){
+ if(SIM.stage==="run")return simRun();
+ if(SIM.stage==="done")return simDone();
+ const pool=SIM.s?QS.filter(q=>q.s===SIM.s&&q.tipo==="mc"):[];
+ const hist=S.sims.slice(-5).reverse();
+ return `<h1>Simulado</h1><p class="mut">Responda a uma sequência de questões de múltipla escolha de uma disciplina. O resultado só aparece no final. Usa o banco local (treino complementar, não são questões oficiais).</p>
+ <div class="card"><div class="g g2"><div><label for="simS">Disciplina</label><select id="simS" data-c="simS"><option value="">Escolha…</option>${SUBJ.map(x=>`<option value="${x.id}" ${SIM.s===x.id?"selected":""}>${esc(x.nome)} (${QS.filter(q=>q.s===x.id&&q.tipo==="mc").length} questões)</option>`).join("")}</select></div>
+ <div><label for="simN">Quantidade de questões</label><select id="simN" data-c="simN"><option value="5" ${SIM.n===5?"selected":""}>5</option><option value="10" ${SIM.n===10?"selected":""}>10</option><option value="0" ${SIM.n===0?"selected":""}>Todas as disponíveis</option></select></div></div>
+ ${SIM.s?`<p class="mut small">O banco local tem ${pool.length} questão(ões) de múltipla escolha nesta disciplina${pool.length&&SIM.n&&SIM.n>pool.length?"; o simulado terá "+pool.length+".":"."}</p>`:""}
+ <button class="btn" data-a="simStart" ${pool.length?"":"disabled"}>${ic("target",18)} Iniciar simulado</button></div>
+ ${hist.length?`<h2 style="margin-top:26px">Últimos simulados</h2><div class="card"><table><tr><th>Data</th><th>Disciplina</th><th>Acertos</th><th>Aproveitamento</th></tr>${hist.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.nome)}</td><td>${h.hits}/${h.n}</td><td>${h.pct}%</td></tr>`).join("")}</table></div>`:""}`;
+}
+function simRun(){
+ const q=SIM.qs[SIM.idx],L="ABCD",last=SIM.idx===SIM.qs.length-1,a=SIM.ans[SIM.idx];
+ return `<div class="row sp"><h1 style="margin:0;font-size:1.5rem">Simulado de ${esc(subjById(SIM.s).nome)}</h1><span class="tag">Questão ${SIM.idx+1} de ${SIM.qs.length}</span></div>
+ <div style="margin:12px 0">${bar((SIM.idx)/SIM.qs.length*100)}</div>
+ <div class="card"><p class="qtext">${esc(q.q)}</p><div class="opts" role="group" aria-label="Alternativas">${SIM.ord[SIM.idx].map((oi,k)=>`<button class="opt ${a===oi?"sel":""}" data-a="simPick" data-o="${oi}"><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+ <div class="row sp"><button class="btn danger sm" data-a="simCancel">Cancelar</button><button class="btn" data-a="simNext" ${a===undefined?"disabled":""}>${last?"Finalizar":"Próxima"} ${ic("arrow",18)}</button></div></div>`;
+}
+function simDone(){
+ const r=SIM.res;
+ return `<h1>Resultado do simulado</h1><p class="mut">${esc(r.nome)} · ${esc(r.date)}</p>
+ <div class="g g4" style="margin-bottom:16px"><div class="card stat"><b>${r.n}</b><span>questões</span></div><div class="card stat"><b style="color:var(--ok)">${r.hits}</b><span>acertos</span></div><div class="card stat"><b style="color:var(--err)">${r.n-r.hits}</b><span>erros</span></div><div class="card stat"><b>${r.pct}%</b><span>aproveitamento</span></div></div>
+ <div class="card"><h3>Desempenho por assunto</h3><table><tr><th>Assunto</th><th>Acertos</th><th>%</th></tr>${r.by.map(b=>`<tr><td>${esc(b.titulo)}</td><td>${b.ok}/${b.n}</td><td>${Math.round(b.ok/b.n*100)}%</td></tr>`).join("")}</table></div>
+ <div class="card" style="margin-top:16px"><h3>Sugestões de revisão</h3>${r.rev.length?`<ul class="tl">${r.rev.map(x=>`<li><a href="#/biblioteca/${r.s}/${x.i}">${esc(x.titulo)}</a></li>`).join("")}</ul>`:`<p class="mut" style="margin:0">Nenhum erro neste simulado. Continue praticando outros assuntos e outras disciplinas.</p>`}</div>
+ <div class="card" style="margin-top:16px"><h3>Revisão das questões</h3>${r.items.map((it,k)=>`<div style="margin-bottom:14px"><b>${k+1}. ${esc(it.q)}</b><div class="small ${it.ok?"":"mut"}" style="color:${it.ok?"var(--ok)":"var(--err)"}">${it.ok?"Você acertou":"Sua resposta: "+esc(it.mine)}</div>${it.ok?"":`<div class="small">Correta: ${esc(it.right)}</div>`}<div class="small mut">${esc(it.e)}</div></div>`).join("")}</div>
+ <div class="row" style="margin-top:16px"><button class="btn" data-a="simAgain">Novo simulado</button><a class="btn ghost" href="#/progresso">Ver progresso</a></div>`;
+}
+function simFinish(){
+ const qs=SIM.qs,s=subjById(SIM.s);let hits=0;const by={},items=[];
+ qs.forEach((q,k)=>{const ok=SIM.ans[k]===q.c;if(ok)hits++;const t=s.t[q.i];const key=q.i;by[key]=by[key]||{titulo:t?t.titulo:"Geral",n:0,ok:0,i:q.i};by[key].n++;if(ok)by[key].ok++;recordEx(s.id,q.i,ok);
+  items.push({q:q.q,ok,mine:q.o[SIM.ans[k]],right:q.o[q.c],e:q.e||""});});
+ const arr=Object.values(by).sort((a,b)=>a.ok/a.n-b.ok/b.n);
+ const date=new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"});
+ const res={s:s.id,nome:s.nome,date,n:qs.length,hits,pct:Math.round(hits/qs.length*100),by:arr,rev:arr.filter(b=>b.ok<b.n),items};
+ S.sims.push({s:s.id,nome:s.nome,date,n:res.n,hits,pct:res.pct});S.sims=S.sims.slice(-30);save();
+ SIM.res=res;SIM.stage="done";rerender();window.scrollTo(0,0);
+}
+
+/* ====== Plano de estudos ====== */
+function vPlan(){
+ const pend=pending(),last=DATES[DATES.length-1];
+ const d=Math.max(1,daysLeft(last)),per=Math.ceil(pend.length/d);
+ const hoje=pend.slice(0,per);
+ const rev=[];SUBJ.forEach(s=>s.t.forEach(t=>{const b=S.ex.by[s.id+":"+t.i];if(b&&b.err>b.ok)rev.push({s,t,b});}));
+ return `<h1>Plano de estudos</h1><p class="mut">Calculado a partir do calendário oficial e do que você já marcou como estudado. Assuntos das provas mais próximas vêm primeiro. O roteiro não informa pesos de questões, então todos os assuntos são tratados igualmente.</p>
+ <div class="card"><div class="row sp"><h3 style="margin:0">${ic("clock")} Foco de hoje</h3><span class="tag">${pend.length} assunto(s) pendente(s) · ${d} dia(s) até a última prova</span></div>
+ ${hoje.length?`<p class="mut small">Ritmo sugerido: cerca de ${per} assunto(s) por dia para terminar tudo até a última prova.</p><ul class="tl">${hoje.map(x=>`<li><button class="chk" data-a="done" data-s="${x.s.id}" data-i="${x.t.i}" aria-label="Marcar “${esc(x.t.titulo)}” como estudado"></button><div style="flex:1"><a href="#/biblioteca/${x.s.id}/${x.t.i}"><b>${esc(x.t.titulo)}</b></a><div class="small mut"><span class="dot" style="--c:${x.s.cor}"></span>${esc(x.s.nome)} · prova ${fmtD(x.s.dia)}</div></div></li>`).join("")}</ul>`:`<p style="margin:12px 0 0">Todos os assuntos estão marcados como estudados. Agora é revisar com exercícios e simulados.</p>`}</div>
+ ${rev.length?`<div class="card" style="margin-top:16px"><h3>Para revisar (mais erros que acertos nos exercícios)</h3><ul class="tl">${rev.map(x=>`<li><a href="#/biblioteca/${x.s.id}/${x.t.i}" style="flex:1"><b>${esc(x.t.titulo)}</b> <span class="mut small">· ${esc(x.s.nome)} · ${x.b.ok} certo(s), ${x.b.err} erro(s)</span></a></li>`).join("")}</ul></div>`:""}
+ <h2 style="margin-top:26px">Por dia de prova</h2><div class="g g3">${DATES.map(dt=>{const subs=SUBJ.filter(s=>s.dia===dt),pe=subs.reduce((a,s)=>a+s.t.length-nDone(s),0),dl=daysLeft(dt),pp=dl?Math.ceil(pe/dl):pe;
+  return `<div class="card"><div class="row sp"><h3 style="margin:0">${DIAS[dt]}</h3><span class="tag ${dl?"":"warn"}">${dl?"faltam "+dl+" dia(s)":"já começou"}</span></div><p class="mut small">${fmtD(dt)} · 8h · ${pe} assunto(s) pendente(s)${dl&&pe?" · ~"+pp+"/dia":""}</p>${subs.map(s=>`<a href="#/biblioteca/${s.id}" class="row sp small" style="color:inherit;margin-bottom:6px"><span><span class="dot" style="--c:${s.cor}"></span>${esc(s.nome)}</span><span class="mut">${s.t.length-nDone(s)} pendentes</span></a>`).join("")}</div>`;}).join("")}</div>
+ <p class="mut small" style="margin-top:16px">Meta oficial: média 6,0 na recuperação final (que vale 10 pontos).</p>`;
+}
+
+/* ====== Progresso ====== */
+function vProg(){
+ return `<h1>Seu progresso</h1>
+ <div class="g g4" style="margin-bottom:16px"><div class="card stat"><b>${Math.round(pctAll())}%</b><span>assuntos estudados</span></div><div class="card stat"><b>${S.ex.total}</b><span>exercícios feitos</span></div><div class="card stat"><b style="color:var(--ok)">${S.ex.hits}</b><span>acertos</span></div><div class="card stat"><b style="color:var(--err)">${S.ex.total-S.ex.hits}</b><span>erros</span></div></div>
+ <div class="card"><h3>Por disciplina</h3>${SUBJ.map(s=>`<a href="#/biblioteca/${s.id}" style="display:block;color:inherit;margin-bottom:14px"><div class="row sp small"><span><span class="dot" style="--c:${s.cor}"></span>${esc(s.nome)}</span><span class="mut">${nDone(s)}/${s.t.length} · ${Math.round(pctS(s))}%</span></div>${bar(pctS(s),s.cor)}</a>`).join("")}</div>
+ <div class="card" style="margin-top:16px"><h3>Simulados</h3>${S.sims.length?`<table><tr><th>Data</th><th>Disciplina</th><th>Acertos</th><th>%</th></tr>${S.sims.slice().reverse().slice(0,10).map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.nome)}</td><td>${h.hits}/${h.n}</td><td>${h.pct}%</td></tr>`).join("")}</table>`:`<p class="mut" style="margin:0">Nenhum simulado feito ainda.</p>`}</div>
+ <div class="card" style="margin-top:16px"><h3>Dados salvos neste navegador</h3><p class="mut small">Seu progresso fica salvo apenas neste aparelho e navegador. Se limpar os dados do navegador, ele será perdido.</p><button class="btn danger" data-a="reset">${ic("trash",18)} Reiniciar progresso</button></div>`;
+}
+
+/* ====== Modal de configuração da IA ====== */
+function openCfg(){
+ const m=$("#modal");
+ m.innerHTML=`<div class="card dlg"><h2 id="mt">Conectar o tutor de IA</h2>
+ <p class="mut small">Este site é estático: <b>nunca coloque chave de API aqui</b>. Use um servidor intermediário seu (por exemplo, uma função serverless) que guarda a chave em variável de ambiente e libera CORS para o endereço deste site.</p>
+ <form id="cfgForm"><div style="margin-bottom:12px"><label for="cfgE">Endpoint (URL do seu servidor intermediário)</label><input id="cfgE" type="url" placeholder="https://seu-servidor.exemplo.com/api/tutor" value="${esc(S.cfg.endpoint)}"></div>
+ <div style="margin-bottom:12px"><label for="cfgM">Modelo (opcional, repassado ao servidor)</label><input id="cfgM" type="text" placeholder="nome do modelo" value="${esc(S.cfg.model)}"></div>
+ <div class="info small" style="margin-bottom:14px">O site envia <code>POST</code> com JSON <code>{model, system, messages:[{role,content}], max_tokens}</code> e espera de volta <code>{"reply":"texto"}</code> (formatos comuns de APIs também são aceitos). Só as últimas 8 mensagens e o trecho relevante da biblioteca são enviados.</div>
+ <div class="row sp"><button type="button" class="btn ghost" data-a="closeModal">Cancelar</button><div class="row"><button type="button" class="btn danger" data-a="cfgClear">Desconectar</button><button class="btn" type="submit">Salvar</button></div></div></form></div>`;
+ m.classList.add("on");setTimeout(()=>$("#cfgE").focus(),30);
+}
+const closeModal=()=>$("#modal").classList.remove("on");
+document.addEventListener("submit",e=>{
+ if(e.target.id==="cfgForm"){e.preventDefault();const u=$("#cfgE").value.trim();
+  if(u&&!/^https?:\/\//i.test(u)){toast("O endereço deve começar com https://");return;}
+  if(u&&/^http:\/\//i.test(u)&&!/localhost|127\.0\.0\.1/.test(u)){toast("Use https:// (http só funciona em localhost).");return;}
+  S.cfg.endpoint=u;S.cfg.model=$("#cfgM").value.trim();save();closeModal();cfgLabel();toast(u?"Endereço salvo. Teste no Tutor de IA.":"IA desconectada.");route();}
+ if(e.target.id==="chatForm"){e.preventDefault();const ta=$("#chatIn");const t=ta.value;ta.value="";ta.style.height="";sendChat(t);}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+ if(e.target.id==="chatIn"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatForm").requestSubmit();}
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="chatIn"){e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,160)+"px";}
+ if(e.target.id==="exTxt")EX.txt=e.target.value;
+});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+
+/* ====== Ações (delegação de eventos) ====== */
+const go=h=>{location.hash=h;};
+const ACT={
+ menu(){$("#side").classList.toggle("open");$("#scrim").classList.toggle("on");},
+ cfg(b,e){e.preventDefault();openCfg();},
+ closeModal,
+ cfgClear(){S.cfg={endpoint:"",model:""};save();closeModal();cfgLabel();toast("IA desconectada.");route();},
+ done(b){const s=subjById(b.dataset.s),t=s.t[+b.dataset.i];if(S.done[t.id])delete S.done[t.id];else S.done[t.id]=true;save();rerender(true);},
+ askTopic(b){const s=subjById(b.dataset.s),t=s.t[+b.dataset.i];CHAT.ctx=s.id;CHAT.pre=`Explique "${t.titulo}" de ${s.nome} de forma simples e me dê um exemplo.`;go("#/tutor");},
+ askSubj(b){CHAT.ctx=b.dataset.s;CHAT.pre="";go("#/tutor");},
+ trainTopic(b){EX={...EX,s:b.dataset.s,t:b.dataset.i,cur:null,msg:""};go("#/exercicios");},
+ trainSubj(b){EX={...EX,s:b.dataset.s,t:"all",cur:null,msg:""};go("#/exercicios");},
+ simSubj(b){SIM={stage:"setup",s:b.dataset.s,n:5};go("#/simulado");},
+ sug(b){const t=b.dataset.t;if(AI_ON())sendChat(t);else{CHAT.pre=t;CHAT.err=aiErr(new Error("NOCFG"));rerender();}},
+ chatClear(){if(!S.chat.length||confirm("Limpar toda a conversa com o Servo?")){S.chat=[];CHAT.err="";save();drawChat();}},
+ exNext,
+ exAI(b){exAI(b.dataset.k);},
+ exPick(b){if(EX.done)return;EX.pick=+b.dataset.o;rerender(true);},
+ exConfirm(){if(EX.pick===null)return;exFinish(EX.pick===EX.cur.c);},
+ exReveal(){EX.show=true;rerender(true);},
+ exSelf(b){exFinish(b.dataset.v==="1");},
+ exStop(){EX.cur=null;rerender();},
+ simStart(){const pool=QS.filter(q=>q.s===SIM.s&&q.tipo==="mc");const n=SIM.n?Math.min(SIM.n,pool.length):pool.length;const qs=shuf(pool).slice(0,n);SIM={...SIM,stage:"run",qs,ord:qs.map(q=>shuf(q.o.map((x,i)=>i))),ans:[],idx:0};rerender();window.scrollTo(0,0);},
+ simPick(b){SIM.ans[SIM.idx]=+b.dataset.o;rerender(true);},
+ simNext(){if(SIM.ans[SIM.idx]===undefined)return;if(SIM.idx<SIM.qs.length-1){SIM.idx++;rerender();window.scrollTo(0,0);}else simFinish();},
+ simCancel(){if(confirm("Cancelar este simulado? Nada será salvo.")){SIM={stage:"setup",s:SIM.s,n:SIM.n};rerender();}},
+ simAgain(){SIM={stage:"setup",s:SIM.s,n:SIM.n};rerender();},
+ reset(){if(confirm("Reiniciar TODO o progresso (assuntos, exercícios, simulados e conversa)? Isso não pode ser desfeito.")){const c=S.cfg;S=def();S.cfg=c;save();EX.sess={n:0,ok:0};EX.cur=null;SIM={stage:"setup",s:"",n:5};toast("Progresso reiniciado.");route();}}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const f=ACT[b.dataset.a];if(f)f(b,e);});
+document.addEventListener("change",e=>{
+ const c=e.target.dataset.c;if(!c)return;const v=e.target.value;
+ if(c==="exS"){EX.s=v;EX.t="all";EX.cur=null;EX.msg="";rerender();}
+ else if(c==="exT"){EX.t=v;EX.cur=null;EX.msg="";rerender();}
+ else if(c==="simS"){SIM.s=v;rerender(true);}
+ else if(c==="simN"){SIM.n=+v;rerender(true);}
+ else if(c==="chatCtx"){CHAT.ctx=v;}
+});
+route();
+</script>
+</body>
+</html>
